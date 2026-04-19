@@ -1,0 +1,11 @@
+uuid: 1c2e4f6a-d16f-4aed-8bb5-4ac914a9913b
+langcode: es
+status: true
+dependencies:
+  module:
+    - content_moderation
+id: content_moderation_state.token
+label: Token
+description: null
+targetEntityType: content_moderation_state
+cache: true

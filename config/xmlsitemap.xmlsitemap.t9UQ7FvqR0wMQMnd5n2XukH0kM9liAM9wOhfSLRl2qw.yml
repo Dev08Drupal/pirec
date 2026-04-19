@@ -1,0 +1,8 @@
+uuid: 5b9c9c29-1026-4e6b-9c67-2a9aeea3cafe
+langcode: es
+status: true
+dependencies: {  }
+id: t9UQ7FvqR0wMQMnd5n2XukH0kM9liAM9wOhfSLRl2qw
+label: 'https://pirec.ddev.site'
+context:
+  language: es
