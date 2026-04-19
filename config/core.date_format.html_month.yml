@@ -1,0 +1,10 @@
+uuid: 7c56c87a-021d-46a8-a3ae-3c543da1ad3c
+langcode: es
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: Z7KuCUwM_WdTNvLcoltuX3_8d-s-8FZkTN6KgNwF0eM
+id: html_month
+label: 'Mes HTML'
+locked: true
+pattern: Y-m

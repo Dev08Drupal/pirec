@@ -1,0 +1,10 @@
+uuid: 5859030f-89aa-4234-9ab1-42b84c9f6fe6
+langcode: es
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: wKD4WsoV_wFgv2vgI4mcAAFSIzrye17ykzdwrnApkfY
+id: html_week
+label: 'Semana HTML'
+locked: true
+pattern: Y-\WW
