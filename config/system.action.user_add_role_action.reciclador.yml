@@ -1,0 +1,14 @@
+uuid: 92126108-1ed8-407b-aad2-b1351773f1cd
+langcode: es
+status: true
+dependencies:
+  config:
+    - user.role.reciclador
+  module:
+    - user
+id: user_add_role_action.reciclador
+label: 'Añade el rol Reciclador al(los) usuario(s) seleccionado(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: reciclador

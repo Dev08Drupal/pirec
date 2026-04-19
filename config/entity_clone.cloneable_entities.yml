@@ -49,3 +49,13 @@ cloneable_entities:
   - entity_view_display
   - date_format
   - base_field_override
+  - facets_facet
+  - facets_facet_source
+  - search_api_index
+  - search_api_server
+  - search_api_task
+  - message_template
+  - message
+  - private_message_thread
+  - private_message_ban
+  - private_message

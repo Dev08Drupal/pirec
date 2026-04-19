@@ -40,7 +40,12 @@
         "drupal/webform": "^6.3@beta",
         "drupal/smtp": "^1.4",
         "drupal/css_variables_customizer": "^1.0@beta",
-        "drupal/artisan": "^2.0"
+        "drupal/artisan": "^2.0",
+        "drupal/facets": "^3.0",
+        "drupal/search_api": "^1.40",
+        "drupal/charts": "^5.2",
+        "drupal/private_message": "^4.0@alpha",
+        "drupal/select_registration_roles": "^2.0"
     },
     "require-dev": {
         "drupal/core-dev": "^11"

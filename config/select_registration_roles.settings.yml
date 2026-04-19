@@ -1,0 +1,17 @@
+_core:
+  default_config_hash: SwDzMQWH_m4gaInWZ_ioWc09pITzfAAMXNLS4dXs95U
+select_registration_roles_setby_admin:
+  generador: generador
+  reciclador: reciclador
+  content_editor: 0
+  administrator: 0
+  administrador_pirec: 0
+select_registration_roles_admin_approval:
+  content_editor: 0
+  administrator: 0
+  generador: 0
+  reciclador: 0
+  administrador_pirec: 0
+select_registration_roles_auth_role: false
+select_registration_roles_required: true
+select_registration_roles_multiple: true

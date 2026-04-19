@@ -1,0 +1,33 @@
+uuid: 266c545d-d328-4e7d-b01d-cbdfe3ea6947
+langcode: en
+status: true
+dependencies:
+  module:
+    - private_message
+_core:
+  default_config_hash: xVcdSTtn_Hdh0KwHYne9Hi3t1-vEq5TUN-taN_bm49w
+id: private_message_thread.private_message_thread.default
+targetEntityType: private_message_thread
+bundle: private_message_thread
+mode: default
+content:
+  members:
+    type: private_message_thread_member_widget
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      max_members: 0
+      size: 60
+      placeholder: ''
+    weight: -3
+    region: content
+    third_party_settings: {  }
+  subject:
+    type: string_textfield
+    weight: -2
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden: {  }

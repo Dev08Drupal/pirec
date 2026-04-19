@@ -1,0 +1,17 @@
+uuid: 23f9e2a9-acc1-4fb4-a31f-6b5bf721ed0d
+langcode: es
+status: true
+dependencies:
+  module:
+    - menu_ui
+third_party_settings:
+  menu_ui:
+    available_menus: {  }
+    parent: ''
+name: Residuo
+type: residuo
+description: null
+help: null
+new_revision: true
+preview_mode: 0
+display_submitted: true

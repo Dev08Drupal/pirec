@@ -1,0 +1,9 @@
+uuid: eb9a6ebe-6199-4ab6-9c34-60399a7502a9
+langcode: es
+status: true
+dependencies: {  }
+id: administrador_pirec
+label: 'Administrador PIREC'
+weight: 6
+is_admin: false
+permissions: {  }

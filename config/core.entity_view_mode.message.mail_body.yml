@@ -1,0 +1,13 @@
+uuid: f172f8c0-8be6-4a6b-ad2c-7ec6a60b33c6
+langcode: es
+status: true
+dependencies:
+  module:
+    - message
+_core:
+  default_config_hash: uhACH_XKkZHCWXc_DdovxtfxI2sUKIFxn6Hnl7ZmQeU
+id: message.mail_body
+label: 'Informar - cuerpo del correo electrónico'
+description: null
+targetEntityType: message
+cache: true

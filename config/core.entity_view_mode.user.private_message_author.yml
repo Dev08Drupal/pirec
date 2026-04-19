@@ -1,0 +1,13 @@
+uuid: 2299147f-a5a4-4c51-802b-a73d722f8729
+langcode: es
+status: true
+dependencies:
+  module:
+    - user
+_core:
+  default_config_hash: VEHCMtzYQhn_odUXRiJXTgPWCne9GQvuxWhUGV_pwQk
+id: user.private_message_author
+label: 'Private Message Author'
+description: null
+targetEntityType: user
+cache: true

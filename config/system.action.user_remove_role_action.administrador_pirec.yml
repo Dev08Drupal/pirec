@@ -1,0 +1,14 @@
+uuid: 9feabde8-48f2-4088-adb6-4822fcd655ec
+langcode: es
+status: true
+dependencies:
+  config:
+    - user.role.administrador_pirec
+  module:
+    - user
+id: user_remove_role_action.administrador_pirec
+label: 'Elimina el rol Administrador PIREC al(los) usuario(s) seleccionado(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: administrador_pirec

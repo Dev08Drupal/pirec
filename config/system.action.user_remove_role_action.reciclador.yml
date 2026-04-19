@@ -1,0 +1,14 @@
+uuid: 1984043f-7d76-4eeb-8531-8a99684a8413
+langcode: es
+status: true
+dependencies:
+  config:
+    - user.role.reciclador
+  module:
+    - user
+id: user_remove_role_action.reciclador
+label: 'Elimina el rol Reciclador al(los) usuario(s) seleccionado(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: reciclador

@@ -1,0 +1,13 @@
+uuid: f3673684-de32-4839-8169-2fb7a5ca82df
+langcode: es
+status: false
+dependencies:
+  module:
+    - message
+_core:
+  default_config_hash: Pl6xok1fBCKaPlLC4iDJVaucp2W72csXt7M3Jwa95nU
+id: message.full
+label: 'Contenido completo'
+description: null
+targetEntityType: message
+cache: true

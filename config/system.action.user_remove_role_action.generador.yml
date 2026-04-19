@@ -1,0 +1,14 @@
+uuid: 4359fa72-abb0-459e-b942-9477c6dfeaa0
+langcode: es
+status: true
+dependencies:
+  config:
+    - user.role.generador
+  module:
+    - user
+id: user_remove_role_action.generador
+label: 'Elimina el rol Generador al(los) usuario(s) seleccionado(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: generador

@@ -9,7 +9,7 @@ _core:
 id: pirec_secondary_local_tasks
 theme: pirec
 region: content
-weight: -3
+weight: -4
 provider: null
 plugin: local_tasks_block
 settings:

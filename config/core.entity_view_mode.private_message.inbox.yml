@@ -1,0 +1,13 @@
+uuid: 941a6033-87d0-4b43-87f6-21ac32e87a60
+langcode: es
+status: true
+dependencies:
+  module:
+    - private_message
+_core:
+  default_config_hash: ZfiDSEdeDse0qMWBsb0u9YVhJ05_ySCpkBuBi_DlFd0
+id: private_message.inbox
+label: 'Bandeja de entrada'
+description: null
+targetEntityType: private_message
+cache: true

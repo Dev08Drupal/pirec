@@ -1,0 +1,9 @@
+uuid: cb5f6abc-c359-46be-a38c-25e2efc733fb
+langcode: es
+status: true
+dependencies: {  }
+id: generador
+label: Generador
+weight: 4
+is_admin: false
+permissions: {  }

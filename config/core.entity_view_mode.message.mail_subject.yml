@@ -1,0 +1,13 @@
+uuid: 6912a2a6-29f4-4394-b494-6fb7315790a5
+langcode: es
+status: true
+dependencies:
+  module:
+    - message
+_core:
+  default_config_hash: oEpQRdvbNOf_zOLFMVB72xOu09bAn8SQqlc7H2vI_-Q
+id: message.mail_subject
+label: 'Informar - Asunto correo electrónico'
+description: null
+targetEntityType: message
+cache: true

@@ -1,0 +1,32 @@
+uuid: 5c99e429-60bc-4295-947b-25b186b092d2
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.user.private_message_author
+    - field.field.user.user.user_picture
+  module:
+    - user
+_core:
+  default_config_hash: 5VkjdDDe_kM-giLC61z36ACn6Z2eMjaH63Rh6adWWpw
+id: user.user.private_message_author
+targetEntityType: user
+bundle: user
+mode: private_message_author
+content:
+  block_user:
+    weight: 0
+    settings: {  }
+    third_party_settings: {  }
+    region: content
+  linked_username:
+    weight: 0
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+hidden:
+  langcode: true
+  member_for: true
+  private_message_link: true
+  search_api_excerpt: true
+  user_picture: true

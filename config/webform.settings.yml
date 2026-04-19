@@ -34,7 +34,7 @@ settings:
   default_wizard_next_button_label: 'Next >'
   default_wizard_start_label: Comienzo
   default_wizard_confirmation_label: Complete
-  default_wizard_toggle_show_label: 'Show all'
+  default_wizard_toggle_show_label: 'Mostrar todo'
   default_wizard_toggle_hide_label: 'Hide all'
   default_preview_next_button_label: 'Vista previa'
   default_preview_prev_button_label: '< Previous'

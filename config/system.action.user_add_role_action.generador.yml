@@ -1,0 +1,14 @@
+uuid: 050a7ee7-f356-4f91-b677-17131d53c424
+langcode: es
+status: true
+dependencies:
+  config:
+    - user.role.generador
+  module:
+    - user
+id: user_add_role_action.generador
+label: 'Añade el rol Generador al(los) usuario(s) seleccionado(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: generador

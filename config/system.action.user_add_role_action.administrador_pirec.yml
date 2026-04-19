@@ -1,0 +1,14 @@
+uuid: 8e0fd028-5279-4d02-a428-c07fe234377d
+langcode: es
+status: true
+dependencies:
+  config:
+    - user.role.administrador_pirec
+  module:
+    - user
+id: user_add_role_action.administrador_pirec
+label: 'Añade el rol Administrador PIREC al(los) usuario(s) seleccionado(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: administrador_pirec
