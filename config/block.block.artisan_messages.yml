@@ -1,0 +1,22 @@
+uuid: 7dcc335b-25e4-4bd6-a52d-78433d2686f4
+langcode: es
+status: false
+dependencies:
+  module:
+    - system
+  theme:
+    - artisan
+_core:
+  default_config_hash: 7Xv4cY66Qd-knEW2hYcps6NHR5m7M3cVCFxBXdmvbsE
+id: artisan_messages
+theme: artisan
+region: navigation_top
+weight: -5
+provider: null
+plugin: system_messages_block
+settings:
+  id: system_messages_block
+  label: 'Mensajes de estado'
+  label_display: '0'
+  provider: system
+visibility: {  }

@@ -1,0 +1,22 @@
+uuid: f18d7c57-6b50-416a-9267-c15dcc3be84d
+langcode: es
+status: false
+dependencies:
+  theme:
+    - artisan
+_core:
+  default_config_hash: IF7dx56j-hD9EBf9VvuA4DHwrb_seBeQZrTU2ahdLqY
+id: artisan_primary_local_tasks
+theme: artisan
+region: navigation_top
+weight: -7
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: 'Solapas principales'
+  label_display: '0'
+  provider: core
+  primary: true
+  secondary: false
+visibility: {  }

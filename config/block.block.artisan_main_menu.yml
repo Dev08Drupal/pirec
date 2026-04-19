@@ -1,0 +1,27 @@
+uuid: 2afcc89d-fa95-4ec3-aaa8-e72d1585a636
+langcode: es
+status: false
+dependencies:
+  config:
+    - system.menu.main
+  module:
+    - system
+  theme:
+    - artisan
+_core:
+  default_config_hash: 5DyORTsvMmnJo46_3cR-cigmP5Ui80sKqjVEfUd6eng
+id: artisan_main_menu
+theme: artisan
+region: navigation_top
+weight: 0
+provider: null
+plugin: 'system_menu_block:main'
+settings:
+  id: 'system_menu_block:main'
+  label: 'Navegación principal'
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: 2
+  expand_all_items: true
+visibility: {  }

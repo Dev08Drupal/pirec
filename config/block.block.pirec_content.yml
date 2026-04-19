@@ -1,0 +1,22 @@
+uuid: 7a649e60-423e-40d6-af86-2db1c070d003
+langcode: es
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - pirec
+_core:
+  default_config_hash: yeY-BhRvvSBAp8Q5K_Fv7qMccuuu2OCwFiK9stLushM
+id: pirec_content
+theme: pirec
+region: content
+weight: -2
+provider: null
+plugin: system_main_block
+settings:
+  id: system_main_block
+  label: 'Contenido principal de la página'
+  label_display: '0'
+  provider: system
+visibility: {  }

@@ -1,0 +1,27 @@
+uuid: 9f99224c-2697-4aaa-993e-5a41a0f12dad
+langcode: es
+status: false
+dependencies:
+  config:
+    - system.menu.account
+  module:
+    - system
+  theme:
+    - artisan
+_core:
+  default_config_hash: 5IB928XSnlbetp-0kRsiN0tcPsGawCfyGQ3moGf0cQY
+id: artisan_user_menu
+theme: artisan
+region: navigation_top
+weight: 0
+provider: null
+plugin: 'system_menu_block:account'
+settings:
+  id: 'system_menu_block:account'
+  label: 'Menú de cuenta de usuario'
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: 0
+  expand_all_items: false
+visibility: {  }

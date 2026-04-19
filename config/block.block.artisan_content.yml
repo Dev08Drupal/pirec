@@ -1,0 +1,22 @@
+uuid: 038f1110-246b-4872-9055-c970398f1592
+langcode: es
+status: false
+dependencies:
+  module:
+    - system
+  theme:
+    - artisan
+_core:
+  default_config_hash: DaRDAEfaw62mVoZ_-4_9jbeEbDsscnuBBNOheFAv1KU
+id: artisan_content
+theme: artisan
+region: navigation_top
+weight: -1
+provider: null
+plugin: system_main_block
+settings:
+  id: system_main_block
+  label: 'Contenido principal de la página'
+  label_display: '0'
+  provider: system
+visibility: {  }

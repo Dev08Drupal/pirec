@@ -1,0 +1,26 @@
+uuid: cd6a9013-598f-482b-bb51-be9cbc8c000c
+langcode: es
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - pirec
+_core:
+  default_config_hash: jOC26kIHEZFub2k-fsvmVnaby4pNcArx9lDtd8vQhAA
+id: pirec_breadcrumbs
+theme: pirec
+region: content
+weight: 0
+provider: null
+plugin: system_breadcrumb_block
+settings:
+  id: system_breadcrumb_block
+  label: 'Enlaces de ayuda a la navegación'
+  label_display: '0'
+  provider: system
+visibility:
+  request_path:
+    id: request_path
+    negate: true
+    pages: '/user/*'

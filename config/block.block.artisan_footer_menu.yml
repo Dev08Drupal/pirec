@@ -1,0 +1,27 @@
+uuid: f74e42e9-5142-44ee-8004-99cbe6253aa6
+langcode: es
+status: false
+dependencies:
+  config:
+    - system.menu.footer
+  module:
+    - system
+  theme:
+    - artisan
+_core:
+  default_config_hash: YvJHRIblSFTQZTGKTZIc6Mz7h_B-QBGsp4gxNVSUN1o
+id: artisan_footer_menu
+theme: artisan
+region: navigation_top
+weight: 0
+provider: null
+plugin: 'system_menu_block:footer'
+settings:
+  id: 'system_menu_block:footer'
+  label: 'Footer navigation'
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: 0
+  expand_all_items: false
+visibility: {  }

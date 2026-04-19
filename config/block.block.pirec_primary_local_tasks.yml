@@ -1,0 +1,22 @@
+uuid: b2124fe0-80b8-404c-bd2a-4fd0d0231f19
+langcode: es
+status: true
+dependencies:
+  theme:
+    - pirec
+_core:
+  default_config_hash: KGcs4HJBRuyqyzJPP_chupOyV6ZuForrrQO8ajlchk0
+id: pirec_primary_local_tasks
+theme: pirec
+region: content
+weight: -4
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: 'Solapas principales'
+  label_display: '0'
+  provider: core
+  primary: true
+  secondary: false
+visibility: {  }

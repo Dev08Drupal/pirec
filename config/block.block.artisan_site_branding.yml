@@ -1,0 +1,25 @@
+uuid: 8f19bc41-f419-4abe-a303-8776fe010256
+langcode: es
+status: false
+dependencies:
+  module:
+    - system
+  theme:
+    - artisan
+_core:
+  default_config_hash: Ap7Aj-Zt_kHBCBrxrZ9x67XkH3H0ayBUzsJcJSlnxcU
+id: artisan_site_branding
+theme: artisan
+region: navigation_top
+weight: 0
+provider: null
+plugin: system_branding_block
+settings:
+  id: system_branding_block
+  label: 'Marca del sitio'
+  label_display: '0'
+  provider: system
+  use_site_logo: true
+  use_site_name: false
+  use_site_slogan: false
+visibility: {  }

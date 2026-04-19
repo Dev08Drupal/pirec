@@ -1,0 +1,22 @@
+uuid: 30d130ea-58f6-420f-b08d-24d4caca69cd
+langcode: es
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - pirec
+_core:
+  default_config_hash: lNTo1H7zJsidqKtRMPfE8z2mCTjAko--MUvYA-gNoso
+id: pirec_messages
+theme: pirec
+region: content
+weight: -2
+provider: null
+plugin: system_messages_block
+settings:
+  id: system_messages_block
+  label: 'Mensajes de estado'
+  label_display: '0'
+  provider: system
+visibility: {  }

@@ -1,0 +1,20 @@
+uuid: 6b221e1d-018b-44da-b273-601a8ec43694
+langcode: es
+status: false
+dependencies:
+  theme:
+    - artisan
+_core:
+  default_config_hash: dz9Q52L1JQhfOOORfYEWNi3HVbJNJ449b27R_-CpxR0
+id: artisan_primary_admin_actions
+theme: artisan
+region: navigation_top
+weight: -4
+provider: null
+plugin: local_actions_block
+settings:
+  id: local_actions_block
+  label: 'Acciones principales de administración'
+  label_display: '0'
+  provider: core
+visibility: {  }

@@ -1,0 +1,27 @@
+uuid: 394bba68-6c2a-4006-9799-892ce7171fb0
+langcode: es
+status: true
+dependencies:
+  config:
+    - system.menu.footer
+  module:
+    - system
+  theme:
+    - pirec
+_core:
+  default_config_hash: RX-tXbUfh20FNTJAZkRaThi8rADrSgXZBTKxqo-p2mw
+id: pirec_footer_menu
+theme: pirec
+region: footer_top
+weight: -5
+provider: null
+plugin: 'system_menu_block:footer'
+settings:
+  id: 'system_menu_block:footer'
+  label: 'Footer navigation'
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: 0
+  expand_all_items: false
+visibility: {  }

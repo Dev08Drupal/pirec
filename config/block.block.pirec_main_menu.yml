@@ -1,0 +1,27 @@
+uuid: f3834977-10b9-4869-9106-46353e46e0d7
+langcode: es
+status: true
+dependencies:
+  config:
+    - system.menu.main
+  module:
+    - system
+  theme:
+    - pirec
+_core:
+  default_config_hash: IYGkywlwetH7rrMukAkk0iPnzhU9rzlpFCSq2bjAizU
+id: pirec_main_menu
+theme: pirec
+region: navigation_center
+weight: -5
+provider: null
+plugin: 'system_menu_block:main'
+settings:
+  id: 'system_menu_block:main'
+  label: 'Navegación principal'
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: 2
+  expand_all_items: true
+visibility: {  }

@@ -1,0 +1,14 @@
+init:
+  header: true
+  js:
+    init.js: { minified: false }
+  dependencies:
+    - core/drupal.debounce
+    - core/once
+
+main:
+  css:
+    theme:
+      dist/main.css: {}
+  js:
+    dist/main.js: { attributes: { type: module } }

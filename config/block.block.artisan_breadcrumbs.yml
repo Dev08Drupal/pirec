@@ -1,0 +1,26 @@
+uuid: fd19b49a-c326-4a03-983a-fe9084df6319
+langcode: es
+status: false
+dependencies:
+  module:
+    - system
+  theme:
+    - artisan
+_core:
+  default_config_hash: rDksOF2ybhjJxhV-01wBwJjw24GasgsIxmJhSVZle9k
+id: artisan_breadcrumbs
+theme: artisan
+region: navigation_top
+weight: -3
+provider: null
+plugin: system_breadcrumb_block
+settings:
+  id: system_breadcrumb_block
+  label: 'Enlaces de ayuda a la navegación'
+  label_display: '0'
+  provider: system
+visibility:
+  request_path:
+    id: request_path
+    negate: true
+    pages: '/user/*'

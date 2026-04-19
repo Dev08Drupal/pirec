@@ -1,0 +1,25 @@
+uuid: 10477070-6006-42cc-91ab-0d5f3d5687ab
+langcode: es
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - pirec
+_core:
+  default_config_hash: T-XMuEle2vEBW-lvN-gLfFweM3zQKqp65sCMZBYsGZc
+id: pirec_site_branding
+theme: pirec
+region: navigation_start
+weight: -5
+provider: null
+plugin: system_branding_block
+settings:
+  id: system_branding_block
+  label: 'Marca del sitio'
+  label_display: '0'
+  provider: system
+  use_site_logo: true
+  use_site_name: false
+  use_site_slogan: false
+visibility: {  }

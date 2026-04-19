@@ -1,0 +1,20 @@
+uuid: 119e7ff4-f184-4e0c-aee8-56c7f3dc0555
+langcode: es
+status: true
+dependencies:
+  theme:
+    - pirec
+_core:
+  default_config_hash: OByrgdihh2I79Kke9nWCRTyZN4rWR7px20ujAA5av3M
+id: pirec_primary_admin_actions
+theme: pirec
+region: content
+weight: -1
+provider: null
+plugin: local_actions_block
+settings:
+  id: local_actions_block
+  label: 'Acciones principales de administración'
+  label_display: '0'
+  provider: core
+visibility: {  }
