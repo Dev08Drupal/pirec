@@ -60,6 +60,11 @@
     "minimum-stability": "stable",
     "prefer-stable": true,
     "extra": {
+        "patches": {
+            "drupal/private_message": {
+                "Fix render NULL D11.3 - Issue #3565601": "https://www.drupal.org/files/issues/2026-01-05/private_message-render-null-d11.patch"
+            }
+        },
         "drupal-scaffold": {
             "locations": {
                 "web-root": "./web"
