@@ -1,0 +1,23 @@
+uuid: 552583c6-1fc7-4bf1-88ef-56294ab5fb3b
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_precio_cop_kg
+    - node.type.residuo
+id: node.residuo.field_precio_cop_kg
+field_name: field_precio_cop_kg
+entity_type: node
+bundle: residuo
+label: 'Precio COP/kg'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: 0.0
+  max: null
+  prefix: $
+  suffix: ''
+field_type: decimal

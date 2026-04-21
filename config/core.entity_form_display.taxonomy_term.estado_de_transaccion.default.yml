@@ -1,0 +1,30 @@
+uuid: 576c4cc5-2fe0-4714-9456-eb8053e05432
+langcode: es
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.estado_de_transaccion
+id: taxonomy_term.estado_de_transaccion.default
+targetEntityType: taxonomy_term
+bundle: estado_de_transaccion
+mode: default
+content:
+  name:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  status:
+    type: boolean_checkbox
+    weight: 1
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+hidden:
+  description: true
+  langcode: true
+  path: true

@@ -1,0 +1,23 @@
+uuid: cff30dbe-b3ae-432b-9bc7-27720323fcf6
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_tx_precio
+    - node.type.transaccion
+id: node.transaccion.field_tx_precio
+field_name: field_tx_precio
+entity_type: node
+bundle: transaccion
+label: 'Precio acordado COP/kg'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: 0.0
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

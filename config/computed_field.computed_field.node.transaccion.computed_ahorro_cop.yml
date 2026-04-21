@@ -1,0 +1,14 @@
+uuid: 3611870d-3784-486e-85de-1257a59aa3f0
+langcode: es
+status: true
+dependencies:
+  config:
+    - node.type.transaccion
+id: node.transaccion.computed_ahorro_cop
+field_name: computed_ahorro_cop
+label: 'Ahorro estimado (COP)'
+entity_type: node
+bundle: transaccion
+plugin_id: reverse_entity_reference
+plugin_config:
+  reference_field: node-field_residuo_ref

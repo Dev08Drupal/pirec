@@ -1,0 +1,47 @@
+uuid: 6d125a30-bfb6-49a6-b35f-1196724dd65c
+langcode: es
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.residuo.body
+    - field.field.node.residuo.field_cantidad_kg
+    - field.field.node.residuo.field_empresa_generadora
+    - field.field.node.residuo.field_estado_del_residuo
+    - field.field.node.residuo.field_imagen
+    - field.field.node.residuo.field_precio_cop_kg
+    - field.field.node.residuo.field_tipo_de_material
+    - field.field.node.residuo.field_zona_localidad
+    - node.type.residuo
+  module:
+    - text
+    - user
+id: node.residuo.teaser
+targetEntityType: node
+bundle: residuo
+mode: teaser
+content:
+  body:
+    type: text_summary_or_trimmed
+    label: hidden
+    settings:
+      trim_length: 600
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_cantidad_kg: true
+  field_empresa_generadora: true
+  field_estado_del_residuo: true
+  field_imagen: true
+  field_precio_cop_kg: true
+  field_tipo_de_material: true
+  field_zona_localidad: true
+  langcode: true
+  private_message_link: true
+  search_api_excerpt: true

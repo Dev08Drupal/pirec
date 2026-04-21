@@ -1,0 +1,23 @@
+uuid: 7f03e89f-2af6-435b-ad09-6627d4621775
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_cantidad_kg
+    - node.type.residuo
+id: node.residuo.field_cantidad_kg
+field_name: field_cantidad_kg
+entity_type: node
+bundle: residuo
+label: 'Cantidad (kg)'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: 0.0
+  max: null
+  prefix: ''
+  suffix: kg
+field_type: decimal

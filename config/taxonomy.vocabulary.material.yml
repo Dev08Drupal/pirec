@@ -1,0 +1,9 @@
+uuid: c0485b0a-9957-4bf1-800a-945f9f46b0e9
+langcode: es
+status: true
+dependencies: {  }
+name: Material
+vid: material
+description: null
+weight: 0
+new_revision: false

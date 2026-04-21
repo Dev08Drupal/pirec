@@ -1,0 +1,29 @@
+uuid: 254cf8d9-882d-4795-896d-3aed8575053c
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_imagen
+    - media.type.image
+    - node.type.residuo
+id: node.residuo.field_imagen
+field_name: field_imagen
+entity_type: node
+bundle: residuo
+label: Imagen
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

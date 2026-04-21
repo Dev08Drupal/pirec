@@ -1,0 +1,29 @@
+uuid: 7000bcc4-863a-4144-acc8-10afb46e7db3
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_tx_estado
+    - node.type.transaccion
+    - taxonomy.vocabulary.estado_de_transaccion
+id: node.transaccion.field_tx_estado
+field_name: field_tx_estado
+entity_type: node
+bundle: transaccion
+label: 'Estado de transacción'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      estado_de_transaccion: estado_de_transaccion
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

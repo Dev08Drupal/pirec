@@ -1,0 +1,11 @@
+uuid: d1707fbd-2b15-434c-ac72-025533125479
+langcode: es
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.zona
+id: taxonomy_term.zona
+target_entity_type_id: taxonomy_term
+target_bundle: zona
+default_langcode: site_default
+language_alterable: false

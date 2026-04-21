@@ -1,0 +1,20 @@
+uuid: db154034-f48f-4373-9cb3-769c035bf274
+langcode: es
+status: true
+dependencies:
+  module:
+    - datetime
+    - node
+id: node.field_fecha_de_completado
+field_name: field_fecha_de_completado
+entity_type: node
+type: datetime
+settings:
+  datetime_type: datetime
+module: datetime
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,11 @@
+uuid: 36c663ae-d1f1-419c-ac27-3c77c3d93f52
+langcode: es
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.estado_residuo
+id: taxonomy_term.estado_residuo
+target_entity_type_id: taxonomy_term
+target_bundle: estado_residuo
+default_langcode: site_default
+language_alterable: false

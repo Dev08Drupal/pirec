@@ -59,3 +59,4 @@ cloneable_entities:
   - private_message_thread
   - private_message_ban
   - private_message
+  - computed_field

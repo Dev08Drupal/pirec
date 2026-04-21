@@ -1,0 +1,29 @@
+uuid: b7b446aa-6f0e-4e1c-b25f-8451e591f0f5
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_tx_generador
+    - node.type.transaccion
+id: node.transaccion.field_tx_generador
+field_name: field_tx_generador
+entity_type: node
+bundle: transaccion
+label: Generador
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:user'
+  handler_settings:
+    target_bundles: null
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    filter:
+      type: _none
+    include_anonymous: false
+field_type: entity_reference

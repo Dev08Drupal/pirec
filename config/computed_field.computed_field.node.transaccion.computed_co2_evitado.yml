@@ -1,0 +1,14 @@
+uuid: f5930de7-ae9a-4a52-8712-64c622e3bcf8
+langcode: es
+status: true
+dependencies:
+  config:
+    - node.type.transaccion
+id: node.transaccion.computed_co2_evitado
+field_name: computed_co2_evitado
+label: 'CO2 evitado (kg)'
+entity_type: node
+bundle: transaccion
+plugin_id: reverse_entity_reference
+plugin_config:
+  reference_field: comment-entity_id

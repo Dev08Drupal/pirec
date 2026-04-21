@@ -1,0 +1,17 @@
+uuid: d8ca7620-d663-4098-8943-02163a64718f
+langcode: es
+status: true
+dependencies:
+  module:
+    - menu_ui
+third_party_settings:
+  menu_ui:
+    available_menus: {  }
+    parent: ''
+name: Transacción
+type: transaccion
+description: null
+help: null
+new_revision: true
+preview_mode: 0
+display_submitted: true

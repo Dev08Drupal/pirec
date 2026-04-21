@@ -1,0 +1,9 @@
+uuid: 321cf968-1d97-4323-b914-83747e6b518b
+langcode: es
+status: true
+dependencies: {  }
+name: 'Estado de transacción'
+vid: estado_de_transaccion
+description: null
+weight: 0
+new_revision: false

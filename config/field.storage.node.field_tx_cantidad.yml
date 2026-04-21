@@ -1,0 +1,20 @@
+uuid: 9d85bf6c-5b16-485b-ad96-766a8abdb392
+langcode: es
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_tx_cantidad
+field_name: field_tx_cantidad
+entity_type: node
+type: decimal
+settings:
+  precision: 10
+  scale: 2
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

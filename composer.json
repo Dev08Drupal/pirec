@@ -45,7 +45,8 @@
         "drupal/search_api": "^1.40",
         "drupal/charts": "^5.2",
         "drupal/private_message": "^4.0@alpha",
-        "drupal/select_registration_roles": "^2.0"
+        "drupal/select_registration_roles": "^2.0",
+        "drupal/computed_field": "^4.0"
     },
     "require-dev": {
         "drupal/core-dev": "^11"

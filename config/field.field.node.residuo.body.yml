@@ -1,0 +1,24 @@
+uuid: 58721df7-fcaf-48d5-84f3-478d16fe836b
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.body
+    - node.type.residuo
+  module:
+    - text
+id: node.residuo.body
+field_name: body
+entity_type: node
+bundle: residuo
+label: 'Descripción adicional'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: false
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary

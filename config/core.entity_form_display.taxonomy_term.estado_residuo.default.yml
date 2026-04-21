@@ -1,0 +1,30 @@
+uuid: b47259a4-ede4-423b-a32e-6a97fe87a0e6
+langcode: es
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.estado_residuo
+id: taxonomy_term.estado_residuo.default
+targetEntityType: taxonomy_term
+bundle: estado_residuo
+mode: default
+content:
+  name:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  status:
+    type: boolean_checkbox
+    weight: 1
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+hidden:
+  description: true
+  langcode: true
+  path: true

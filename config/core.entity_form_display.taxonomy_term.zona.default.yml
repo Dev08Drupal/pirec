@@ -1,0 +1,30 @@
+uuid: d1f5fbc7-3291-4346-8032-bd8539f2f9f5
+langcode: es
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.zona
+id: taxonomy_term.zona.default
+targetEntityType: taxonomy_term
+bundle: zona
+mode: default
+content:
+  name:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  status:
+    type: boolean_checkbox
+    weight: 1
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+hidden:
+  description: true
+  langcode: true
+  path: true
