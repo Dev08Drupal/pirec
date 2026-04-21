@@ -1,0 +1,20 @@
+uuid: 35702fc5-424a-4451-ac27-c686d04c65d7
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.user.field_razon_social
+  module:
+    - user
+id: user.user.field_razon_social
+field_name: field_razon_social
+entity_type: user
+bundle: user
+label: 'Razón social'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

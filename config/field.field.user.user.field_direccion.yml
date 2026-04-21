@@ -1,0 +1,20 @@
+uuid: 0105582b-a81a-41f8-9a1b-9aa99e9bf122
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.user.field_direccion
+  module:
+    - user
+id: user.user.field_direccion
+field_name: field_direccion
+entity_type: user
+bundle: user
+label: Dirección
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

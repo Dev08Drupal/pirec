@@ -1,0 +1,20 @@
+uuid: f2a36c52-894c-4ffb-a0ae-0c7e9796b297
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.user.field_nit
+  module:
+    - user
+id: user.user.field_nit
+field_name: field_nit
+entity_type: user
+bundle: user
+label: NIT
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -4,6 +4,12 @@ status: true
 dependencies:
   config:
     - core.entity_view_mode.user.private_message_author
+    - field.field.user.user.field_direccion
+    - field.field.user.user.field_logo_empresa
+    - field.field.user.user.field_nit
+    - field.field.user.user.field_razon_social
+    - field.field.user.user.field_sector_industrial
+    - field.field.user.user.field_telefono
     - field.field.user.user.user_picture
   module:
     - user
@@ -15,16 +21,22 @@ bundle: user
 mode: private_message_author
 content:
   block_user:
-    weight: 0
     settings: {  }
     third_party_settings: {  }
+    weight: 0
     region: content
   linked_username:
-    weight: 0
-    region: content
     settings: {  }
     third_party_settings: {  }
+    weight: 0
+    region: content
 hidden:
+  field_direccion: true
+  field_logo_empresa: true
+  field_nit: true
+  field_razon_social: true
+  field_sector_industrial: true
+  field_telefono: true
   langcode: true
   member_for: true
   private_message_link: true

@@ -4,6 +4,12 @@ status: true
 dependencies:
   config:
     - core.entity_view_mode.user.compact
+    - field.field.user.user.field_direccion
+    - field.field.user.user.field_logo_empresa
+    - field.field.user.user.field_nit
+    - field.field.user.user.field_razon_social
+    - field.field.user.user.field_sector_industrial
+    - field.field.user.user.field_telefono
     - field.field.user.user.user_picture
     - image.style.thumbnail
   module:
@@ -16,17 +22,31 @@ targetEntityType: user
 bundle: user
 mode: compact
 content:
+  block_user:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
   user_picture:
     type: image
     label: hidden
     settings:
-      image_style: thumbnail
       image_link: content
+      image_style: thumbnail
       image_loading:
         attribute: lazy
     third_party_settings: {  }
     weight: 0
     region: content
 hidden:
+  field_direccion: true
+  field_logo_empresa: true
+  field_nit: true
+  field_razon_social: true
+  field_sector_industrial: true
+  field_telefono: true
   langcode: true
+  linked_username: true
   member_for: true
+  private_message_link: true
+  search_api_excerpt: true

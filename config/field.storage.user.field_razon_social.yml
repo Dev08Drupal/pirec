@@ -1,0 +1,21 @@
+uuid: 7aa0f1a5-b92e-415e-b5ab-c2309df01078
+langcode: es
+status: true
+dependencies:
+  module:
+    - user
+id: user.field_razon_social
+field_name: field_razon_social
+entity_type: user
+type: string
+settings:
+  max_length: 255
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false
