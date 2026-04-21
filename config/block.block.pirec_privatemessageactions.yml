@@ -1,0 +1,20 @@
+uuid: ac490be9-784f-461a-9600-6105a39164a8
+langcode: es
+status: true
+dependencies:
+  module:
+    - private_message
+  theme:
+    - pirec
+id: pirec_privatemessageactions
+theme: pirec
+region: navigation_end
+weight: 0
+provider: null
+plugin: private_message_actions_block
+settings:
+  id: private_message_actions_block
+  label: 'Private Message Actions'
+  label_display: '0'
+  provider: private_message
+visibility: {  }

@@ -1,9 +1,13 @@
 uuid: 7a8ec71d-3bd5-4e49-960f-bc0d3f2afb87
 langcode: es
 status: true
-dependencies: {  }
+dependencies:
+  module:
+    - private_message
 id: reciclador
 label: Reciclador
 weight: 5
 is_admin: false
-permissions: {  }
+permissions:
+  - 'access user profiles'
+  - 'use private messaging system'

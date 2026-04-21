@@ -1,9 +1,13 @@
 uuid: cb5f6abc-c359-46be-a38c-25e2efc733fb
 langcode: es
 status: true
-dependencies: {  }
+dependencies:
+  module:
+    - private_message
 id: generador
 label: Generador
 weight: 4
 is_admin: false
-permissions: {  }
+permissions:
+  - 'access user profiles'
+  - 'use private messaging system'

@@ -1,9 +1,17 @@
 uuid: eb9a6ebe-6199-4ab6-9c34-60399a7502a9
 langcode: es
 status: true
-dependencies: {  }
+dependencies:
+  module:
+    - private_message
 id: administrador_pirec
 label: 'Administrador PIREC'
 weight: 6
 is_admin: false
-permissions: {  }
+permissions:
+  - 'access user profiles'
+  - 'administer private message ban entities'
+  - 'administer private message module'
+  - 'administer private messages'
+  - 'delete own private message'
+  - 'use private messaging system'

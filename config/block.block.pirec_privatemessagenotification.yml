@@ -1,0 +1,22 @@
+uuid: a6fd9381-1ded-4155-8c49-6d12d81e487d
+langcode: es
+status: true
+dependencies:
+  module:
+    - private_message
+  theme:
+    - pirec
+id: pirec_privatemessagenotification
+theme: pirec
+region: navigation_end
+weight: 0
+provider: null
+plugin: private_message_notification_block
+settings:
+  id: private_message_notification_block
+  label: 'Private Message Notification'
+  label_display: '0'
+  provider: private_message
+  ajax_refresh_rate: 15
+  count_method: threads
+visibility: {  }

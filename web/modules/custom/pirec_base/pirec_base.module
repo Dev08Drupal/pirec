@@ -12,3 +12,20 @@ function pirec_base_node_presave(\Drupal\node\NodeInterface $node)
         $node->set('field_estado_residuo', 'disponible');
     }
 }
+
+// En pirec_base.module
+function pirec_base_node_view(array &$build, $node, $display, $view_mode)
+{
+    if ($node->bundle() === 'residuo') {
+        $generador_uid = $node->get('field_empresa')->target_id;
+        $build['contactar_btn'] = [
+            '#type' => 'link',
+            '#title' => t('💬 Contactar generador'),
+            '#url' => \Drupal\Core\Url::fromRoute(
+                'private_message.private_message_create',
+                ['uid' => $generador_uid]
+            ),
+            '#attributes' => ['class' => ['btn', 'btn-success', 'btn-sm']],
+        ];
+    }
+}
