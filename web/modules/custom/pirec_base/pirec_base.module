@@ -1,31 +1,79 @@
 <?php
 
 /**
+ * @file
+ * Módulo base de customizaciones PIREC.
+ */
+
+/**
  * Implements hook_node_presave().
- * Asigna automáticamente el usuario actual como generador del residuo.
+ *
+ * Asigna automáticamente el usuario actual como generador del residuo
+ * y calcula los campos derivados de una transacción.
  */
 function pirec_base_node_presave(\Drupal\node\NodeInterface $node)
 {
+
+    // --- Lógica para residuos nuevos ---
     if ($node->bundle() === 'residuo' && $node->isNew()) {
         $uid = \Drupal::currentUser()->id();
         $node->set('field_empresa', $uid);
         $node->set('field_estado_residuo', 'disponible');
     }
+
+    // --- Cálculo automático de campos derivados en transacciones ---
+    if ($node->bundle() === 'transaccion') {
+        $cantidad = (float) $node->get('field_tx_cantidad')->value;
+
+        if ($cantidad > 0) {
+            // Leer factores configurables desde el admin (con valores por defecto).
+            $config = \Drupal::config('pirec_base.settings');
+            $factor_co2    = (float) $config->get('factor_co2')    ?: 0.5;
+            $factor_ahorro = (float) $config->get('factor_ahorro') ?: 2400;
+
+            // CO2 evitado (kg): cantidad * factor CO2 (kg CO2/kg material).
+            $node->set('field_co2_evitado', $cantidad * $factor_co2);
+
+            // Ahorro estimado (COP): cantidad * costo promedio de disposición.
+            $node->set('field_ahorro_cop', $cantidad * $factor_ahorro);
+        }
+    }
 }
 
-// En pirec_base.module
+/**
+ * Implements hook_node_view().
+ *
+ * Agrega el botón 'Contactar generador' en la vista de un residuo.
+ */
 function pirec_base_node_view(array &$build, $node, $display, $view_mode)
 {
+
     if ($node->bundle() === 'residuo') {
         $generador_uid = $node->get('field_empresa')->target_id;
+
         $build['contactar_btn'] = [
-            '#type' => 'link',
-            '#title' => t('💬 Contactar generador'),
-            '#url' => \Drupal\Core\Url::fromRoute(
+            '#type'       => 'link',
+            '#title'      => t('💬 Contactar generador'),
+            '#url'        => \Drupal\Core\Url::fromRoute(
                 'private_message.private_message_create',
                 ['uid' => $generador_uid]
             ),
             '#attributes' => ['class' => ['btn', 'btn-success', 'btn-sm']],
         ];
     }
+}
+
+/**
+ * Implements hook_menu_links_discovered_alter().
+ *
+ * Agrega el enlace de configuración PIREC al menú de administración.
+ */
+function pirec_base_menu_links_discovered_alter(&$links)
+{
+    $links['pirec_base.settings'] = [
+        'title'      => 'Configuración PIREC',
+        'route_name' => 'pirec_base.settings_form',
+        'parent'     => 'system.admin_config_system',
+        'description' => 'Factores de cálculo para CO2 y ahorro económico.',
+    ];
 }

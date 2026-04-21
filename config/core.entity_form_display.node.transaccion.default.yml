@@ -4,6 +4,8 @@ status: true
 dependencies:
   config:
     - field.field.node.transaccion.body
+    - field.field.node.transaccion.field_ahorro_cop
+    - field.field.node.transaccion.field_co2_evitado
     - field.field.node.transaccion.field_fecha_de_completado
     - field.field.node.transaccion.field_residuo_ref
     - field.field.node.transaccion.field_tx_cantidad
@@ -36,6 +38,20 @@ content:
     weight: 10
     region: content
     settings: {  }
+    third_party_settings: {  }
+  field_ahorro_cop:
+    type: number
+    weight: 129
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  field_co2_evitado:
+    type: number
+    weight: 128
+    region: content
+    settings:
+      placeholder: ''
     third_party_settings: {  }
   field_fecha_de_completado:
     type: datetime_default

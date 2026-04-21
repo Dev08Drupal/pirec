@@ -1,0 +1,26 @@
+uuid: f53ccd99-07d4-4225-9186-585aeb41300d
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.bloque_de_vistas.field_vista
+    - paragraphs.paragraphs_type.bloque_de_vistas
+  module:
+    - block_field
+id: paragraph.bloque_de_vistas.default
+targetEntityType: paragraph
+bundle: bloque_de_vistas
+mode: default
+content:
+  field_vista:
+    type: block_field_default
+    weight: 0
+    region: content
+    settings:
+      plugin_id: ''
+      settings: {  }
+      configuration_form: full
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

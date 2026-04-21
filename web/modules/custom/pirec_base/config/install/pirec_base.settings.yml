@@ -1,0 +1,8 @@
+# Valores por defecto para los factores de cálculo PIREC.
+# Se sobreescriben desde: /admin/config/system/pirec
+
+# Factor CO2: kg de CO2 evitados por kg de material reciclado (referencia HDPE).
+factor_co2: 0.5
+
+# Factor ahorro: costo promedio de disposición final en Bogotá (COP/kg).
+factor_ahorro: 2400

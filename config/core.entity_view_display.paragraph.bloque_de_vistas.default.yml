@@ -1,0 +1,41 @@
+uuid: 145dea25-16fa-440f-a2b1-048e68abddd3
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.bloque_de_vistas.field_vista
+    - paragraphs.paragraphs_type.bloque_de_vistas
+  module:
+    - block_field
+    - sdc_display
+third_party_settings:
+  sdc_display:
+    enabled: false
+    component:
+      machine_name: ''
+    mappings:
+      static:
+        props: {  }
+        slots: {  }
+      dynamic:
+        props: {  }
+        slots: {  }
+id: paragraph.bloque_de_vistas.default
+targetEntityType: paragraph
+bundle: bloque_de_vistas
+mode: default
+content:
+  field_vista:
+    type: block_field
+    label: hidden
+    settings: {  }
+    third_party_settings:
+      sdc_display:
+        enabled: 0
+        component:
+          machine_name: null
+          show_deprecated: 0
+    weight: 0
+    region: content
+hidden:
+  search_api_excerpt: true

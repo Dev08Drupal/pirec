@@ -5,6 +5,8 @@ dependencies:
   config:
     - core.entity_view_mode.node.teaser
     - field.field.node.transaccion.body
+    - field.field.node.transaccion.field_ahorro_cop
+    - field.field.node.transaccion.field_co2_evitado
     - field.field.node.transaccion.field_fecha_de_completado
     - field.field.node.transaccion.field_residuo_ref
     - field.field.node.transaccion.field_tx_cantidad
@@ -37,6 +39,8 @@ content:
 hidden:
   computed_ahorro_cop: true
   computed_co2_evitado: true
+  field_ahorro_cop: true
+  field_co2_evitado: true
   field_fecha_de_completado: true
   field_residuo_ref: true
   field_tx_cantidad: true

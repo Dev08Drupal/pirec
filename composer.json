@@ -50,7 +50,8 @@
         "drupal/cl_editorial": "^3.0@RC",
         "drupal/sdc_tags": "^3.0@RC",
         "drupal/sdc_display": "^2.0@beta",
-        "drupal/core-project-message": "11.3.8"
+        "drupal/core-project-message": "11.3.8",
+        "drupal/block_field": "^1.0@RC"
     },
     "require-dev": {
         "drupal/core-dev": "^11"

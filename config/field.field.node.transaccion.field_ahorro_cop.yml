@@ -1,0 +1,23 @@
+uuid: 0c440a8c-2f34-4406-ac37-491e794bf933
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_ahorro_cop
+    - node.type.transaccion
+id: node.transaccion.field_ahorro_cop
+field_name: field_ahorro_cop
+entity_type: node
+bundle: transaccion
+label: 'Ahorro estimado (COP)'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

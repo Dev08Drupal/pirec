@@ -1,0 +1,23 @@
+uuid: 7e069b4e-d9da-47b6-a237-e93ffed99f2f
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_co2_evitado
+    - node.type.transaccion
+id: node.transaccion.field_co2_evitado
+field_name: field_co2_evitado
+entity_type: node
+bundle: transaccion
+label: 'CO2 evitado (kg)'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

@@ -1,0 +1,31 @@
+uuid: 907bff65-926e-4a0d-8dac-65e4b6251a57
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_bloque
+    - node.type.page
+    - paragraphs.paragraphs_type.bloque_de_vistas
+  module:
+    - entity_reference_revisions
+id: node.page.field_bloque
+field_name: field_bloque
+entity_type: node
+bundle: page
+label: Bloque
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      bloque_de_vistas: bloque_de_vistas
+    negate: 0
+    target_bundles_drag_drop:
+      bloque_de_vistas:
+        weight: 2
+        enabled: true
+field_type: entity_reference_revisions

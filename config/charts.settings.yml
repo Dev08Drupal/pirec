@@ -1,13 +1,19 @@
 _core:
   default_config_hash: X1IunfrkuymC9ew0lalN05lrNWlRP63vAalni3ZcMkE
 langcode: en
-dependencies: {  }
 charts_default_settings:
-  library: ''
-  type: line
+  library: chartjs
+  type: bar
   display:
     title: ''
+    title_position: out
     subtitle: ''
+    data_labels: false
+    data_markers: false
+    connect_nulls: false
+    legend_position: right
+    background: ''
+    three_dimensional: 0
     colors:
       - '#006fb0'
       - '#f07c33'
@@ -34,18 +40,8 @@ charts_default_settings:
       - '#ff9b8f'
       - '#85000f'
       - '#ff7581'
-    color_changer: false
-    title_position: out
-    tooltips: true
-    tooltips_use_html: false
-    data_markers: false
-    connect_nulls: false
-    data_labels: false
-    legend: false
-    legend_position: right
-    background: ''
-    three_dimensional: 0
     polar: 0
+    tooltips: true
     dimensions:
       width: ''
       width_units: '%'
@@ -60,6 +56,12 @@ charts_default_settings:
       yellow_to: '85'
       red_from: '0'
       red_to: '50'
+    color_changer: false
+    figure_caption: ''
+    chart_summary: ''
+    accessible_table: collapsible
+    accessible_table_button_text: ''
+    accessible_table_button_class: ''
   xaxis:
     title: ''
     labels_rotation: '0'
@@ -71,7 +73,16 @@ charts_default_settings:
     suffix: ''
     decimal_count: ''
     labels_rotation: '0'
+  library_config:
+    xaxis:
+      autoskip: false
+      horizontal_axis_title_align: center
+    yaxis:
+      vertical_axis_title_align: center
 advanced:
   debug: false
   requirements:
     cdn: true
+dependencies:
+  module:
+    - charts_chartjs

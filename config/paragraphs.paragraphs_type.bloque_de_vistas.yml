@@ -1,0 +1,10 @@
+uuid: b62e6261-8c66-42af-82ec-104fbb2f2234
+langcode: es
+status: true
+dependencies: {  }
+id: bloque_de_vistas
+label: 'Bloque de vistas'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

@@ -1,0 +1,22 @@
+uuid: 9f578c8d-623a-4018-bd2c-0d182a155bd2
+langcode: es
+status: true
+dependencies:
+  module:
+    - node
+id: pagina_basica
+label: 'Página básica'
+type: 'canonical_entities:node'
+pattern: '/[node:title]'
+selection_criteria:
+  5c244e6a-3e96-404f-acdf-79a50eb63f7b:
+    id: 'entity_bundle:node'
+    negate: false
+    uuid: 5c244e6a-3e96-404f-acdf-79a50eb63f7b
+    context_mapping:
+      node: node
+    bundles:
+      page: page
+selection_logic: and
+weight: -5
+relationships: {  }

@@ -1,0 +1,38 @@
+uuid: 9ce2a7b9-0447-438b-9329-f09b2eb9d5bd
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_vista
+    - paragraphs.paragraphs_type.bloque_de_vistas
+  module:
+    - block_field
+id: paragraph.bloque_de_vistas.field_vista
+field_name: field_vista
+entity_type: paragraph
+bundle: bloque_de_vistas
+label: Vista
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  selection: categories
+  selection_settings:
+    categories:
+      'PIREC | Dashboard': 'PIREC | Dashboard'
+      Bloque: '0'
+      'Bloques en línea': '0'
+      core: '0'
+      Formularios: '0'
+      Help: '0'
+      'Listas (Views)': '0'
+      'Mensaje privado': '0'
+      Menús: '0'
+      Sistema: '0'
+      Sitemap: '0'
+      System: '0'
+      User: '0'
+      Webform: '0'
+field_type: block_field

@@ -1,0 +1,8 @@
+pirec_base.settings_form:
+  path: "/admin/config/system/pirec"
+  defaults:
+    _form: "\\Drupal\\pirec_base\\Form\\PirecSettingsForm"
+    _title: "Configuración PIREC"
+  requirements:
+    # Solo administradores pueden acceder.
+    _permission: "administer site configuration"

@@ -1,0 +1,11 @@
+uuid: d783a850-da09-40c8-9f76-b9263bf4a846
+langcode: es
+status: true
+dependencies:
+  module:
+    - node
+id: node.detalle
+label: Detalle
+description: null
+targetEntityType: node
+cache: true
