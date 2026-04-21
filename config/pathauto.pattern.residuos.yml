@@ -1,0 +1,22 @@
+uuid: ff1b4c69-c2ee-452b-b1c3-75199d727d6d
+langcode: es
+status: true
+dependencies:
+  module:
+    - node
+id: residuos
+label: Residuos
+type: 'canonical_entities:node'
+pattern: '/mis-publicaciones/[node:title]'
+selection_criteria:
+  9d2fc493-34b8-4883-9652-4cd504918080:
+    id: 'entity_bundle:node'
+    negate: false
+    uuid: 9d2fc493-34b8-4883-9652-4cd504918080
+    context_mapping:
+      node: node
+    bundles:
+      residuo: residuo
+selection_logic: and
+weight: -5
+relationships: {  }

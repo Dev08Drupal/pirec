@@ -46,7 +46,10 @@
         "drupal/charts": "^5.2",
         "drupal/private_message": "^4.0@alpha",
         "drupal/select_registration_roles": "^2.0",
-        "drupal/computed_field": "^4.0"
+        "drupal/computed_field": "^4.0",
+        "drupal/cl_editorial": "^3.0@RC",
+        "drupal/sdc_tags": "^3.0@RC",
+        "drupal/sdc_display": "^2.0@beta"
     },
     "require-dev": {
         "drupal/core-dev": "^11"

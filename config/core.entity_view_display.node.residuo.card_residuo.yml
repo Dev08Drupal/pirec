@@ -1,0 +1,100 @@
+uuid: 724b2ea1-b997-43d1-b15a-0c48932fd593
+langcode: es
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.card_residuo
+    - field.field.node.residuo.body
+    - field.field.node.residuo.field_cantidad_kg
+    - field.field.node.residuo.field_empresa_generadora
+    - field.field.node.residuo.field_estado_del_residuo
+    - field.field.node.residuo.field_imagen
+    - field.field.node.residuo.field_precio_cop_kg
+    - field.field.node.residuo.field_tipo_de_material
+    - field.field.node.residuo.field_zona_localidad
+    - node.type.residuo
+  module:
+    - layout_builder
+    - sdc_display
+    - user
+third_party_settings:
+  layout_builder:
+    enabled: false
+    allow_custom: false
+  sdc_display:
+    enabled: false
+    component:
+      machine_name: ''
+    mappings:
+      static:
+        props: {  }
+        slots: {  }
+      dynamic:
+        props: {  }
+        slots: {  }
+id: node.residuo.card_residuo
+targetEntityType: node
+bundle: residuo
+mode: card_residuo
+content:
+  field_cantidad_kg:
+    type: number_decimal
+    label: above
+    settings:
+      thousand_separator: ''
+      decimal_separator: .
+      scale: 2
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_empresa_generadora:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_estado_del_residuo:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_precio_cop_kg:
+    type: number_decimal
+    label: above
+    settings:
+      thousand_separator: ''
+      decimal_separator: .
+      scale: 2
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_tipo_de_material:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_zona_localidad:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 3
+    region: content
+hidden:
+  body: true
+  field_imagen: true
+  langcode: true
+  links: true
+  private_message_link: true
+  search_api_excerpt: true

@@ -1,0 +1,11 @@
+uuid: dd2be312-75df-4175-a78a-880b9f16fb73
+langcode: es
+status: true
+dependencies:
+  module:
+    - node
+id: node.card_residuo
+label: 'Card residuo'
+description: null
+targetEntityType: node
+cache: true

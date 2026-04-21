@@ -6,6 +6,8 @@ dependencies:
     - field.storage.node.field_estado_del_residuo
     - node.type.residuo
     - taxonomy.vocabulary.estado_residuo
+  content:
+    - 'taxonomy_term:estado_residuo:d48cd1f3-4125-476e-a24e-16fd03ef215b'
 id: node.residuo.field_estado_del_residuo
 field_name: field_estado_del_residuo
 entity_type: node
@@ -14,7 +16,9 @@ label: 'Estado del residuo'
 description: ''
 required: false
 translatable: false
-default_value: {  }
+default_value:
+  -
+    target_uuid: d48cd1f3-4125-476e-a24e-16fd03ef215b
 default_value_callback: ''
 settings:
   handler: 'default:taxonomy_term'

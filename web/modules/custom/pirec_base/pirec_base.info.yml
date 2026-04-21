@@ -1,0 +1,5 @@
+name: Pirec Base
+type: module
+description: "Provides base functionality for Pirec modules."
+package: "Pirec"
+core_version_requirement: ^11

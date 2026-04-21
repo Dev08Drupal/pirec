@@ -1,0 +1,14 @@
+<?php
+
+/**
+ * Implements hook_node_presave().
+ * Asigna automáticamente el usuario actual como generador del residuo.
+ */
+function pirec_base_node_presave(\Drupal\node\NodeInterface $node)
+{
+    if ($node->bundle() === 'residuo' && $node->isNew()) {
+        $uid = \Drupal::currentUser()->id();
+        $node->set('field_empresa', $uid);
+        $node->set('field_estado_residuo', 'disponible');
+    }
+}
