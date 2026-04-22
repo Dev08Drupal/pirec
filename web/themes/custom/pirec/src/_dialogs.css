@@ -1,0 +1,12 @@
+/* jQuery UI Dialog → DaisyUI modal styles */
+
+/* Overlay backdrop */
+.ui-widget-overlay {
+  background-color: oklch(0 0 0 / 0.5) !important;
+  position: fixed !important;
+  inset: 0 !important;
+}
+
+.ui-dialog {
+  background: var(--theme-base) !important;
+}

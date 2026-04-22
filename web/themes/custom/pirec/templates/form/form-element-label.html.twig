@@ -1,0 +1,26 @@
+{#
+/**
+ * @file
+ * DaisyUI override for form element labels.
+ */
+#}
+{%
+  set classes = [
+    title_display == 'after' ? 'option',
+    title_display == 'invisible' ? 'visually-hidden',
+    required ? 'js-form-required',
+    required ? 'form-required',
+  ]
+%}
+{% if title is not empty or required %}
+  {% if title_display == 'after' %}
+    <label{{ attributes.addClass(classes) }}>{{ title }}</label>
+  {% else %}
+    <label{{ attributes.addClass(classes).addClass('label') }}>
+      <span class="label-text">
+        {{- title -}}
+        {%- if required %}<span class="text-error ml-0.5" aria-hidden="true">*</span>{% endif %}
+      </span>
+    </label>
+  {% endif %}
+{% endif %}

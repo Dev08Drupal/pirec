@@ -8,6 +8,7 @@
 @import "./_admin.css";
 @import "./_helpers.css";
 @import "./_forms.css";
+@import "./_dialogs.css";
 @source "../index.html";
 @source "../src";
 @source "../templates";

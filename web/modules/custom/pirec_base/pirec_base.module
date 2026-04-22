@@ -81,6 +81,21 @@ function pirec_base_form_node_residuo_form_alter(&$form)
 }
 
 /**
+ * Implements hook_form_FORM_ID_alter().
+ *
+ * Redirige al dashboard tras el login.
+ */
+function pirec_base_form_user_login_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $form_state)
+{
+    $form['#submit'][] = 'pirec_base_user_login_redirect';
+}
+
+function pirec_base_user_login_redirect($form, \Drupal\Core\Form\FormStateInterface &$form_state)
+{
+    $form_state->setRedirectUrl(\Drupal\Core\Url::fromUserInput('/dashboard'));
+}
+
+/**
  * Implements hook_form_alter().
  *
  * Preselecciona y bloquea el destinatario en el formulario de mensaje privado
