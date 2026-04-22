@@ -26,6 +26,35 @@ function pirec_base_node_presave(\Drupal\node\NodeInterface $node)
         }
     }
 
+    // --- Lógica para transacciones nuevas ---
+    if ($node->bundle() === 'transaccion' && $node->isNew()) {
+        // Título automático TX-001, TX-002, …
+        $count = \Drupal::entityQuery('node')
+            ->condition('type', 'transaccion')
+            ->accessCheck(FALSE)
+            ->count()
+            ->execute();
+        $node->setTitle('TX-' . str_pad($count + 1, 3, '0', STR_PAD_LEFT));
+
+        // Estado inicial: primer termino del vocabulario estado_de_transaccion ("En progreso").
+        $tids = \Drupal::entityQuery('taxonomy_term')
+            ->condition('vid', 'estado_de_transaccion')
+            ->condition('name', 'En progreso')
+            ->accessCheck(FALSE)
+            ->execute();
+        // Fallback: tomar cualquier termino del vocabulario si el nombre no coincide.
+        if (empty($tids)) {
+            $tids = \Drupal::entityQuery('taxonomy_term')
+                ->condition('vid', 'estado_de_transaccion')
+                ->accessCheck(FALSE)
+                ->range(0, 1)
+                ->execute();
+        }
+        if ($tids) {
+            $node->set('field_tx_estado', reset($tids));
+        }
+    }
+
     // --- Cálculo automático de campos derivados en transacciones ---
     if ($node->bundle() === 'transaccion') {
         $cantidad = (float) $node->get('field_tx_cantidad')->value;
@@ -48,7 +77,7 @@ function pirec_base_node_presave(\Drupal\node\NodeInterface $node)
 /**
  * Implements hook_node_view().
  *
- * Agrega el botón 'Contactar generador' en la vista de un residuo.
+ * Agrega botones de acción en la vista de un residuo.
  */
 function pirec_base_node_view(array &$build, $node, $display, $view_mode)
 {
@@ -65,6 +94,17 @@ function pirec_base_node_view(array &$build, $node, $display, $view_mode)
             ),
             '#attributes' => ['class' => ['btn', 'btn-success', 'btn-sm']],
         ];
+
+        $build['iniciar_transaccion_btn'] = [
+            '#type'       => 'link',
+            '#title'      => t('🔄 Iniciar transacción'),
+            '#url'        => \Drupal\Core\Url::fromRoute(
+                'node.add',
+                ['node_type' => 'transaccion'],
+                ['query' => ['residuo_nid' => $node->id()]]
+            ),
+            '#attributes' => ['class' => ['btn', 'btn-primary', 'btn-sm']],
+        ];
     }
 }
 
@@ -77,6 +117,91 @@ function pirec_base_form_node_residuo_form_alter(&$form)
 {
     $form['field_empresa_generadora']['#access'] = false;
     $form['field_estado_del_residuo']['#access'] = false;
+    $form['#attributes']['class'][] = 'pirec-form';
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter().
+ *
+ * Pre-llena el formulario de transaccion cuando viene del boton Iniciar transaccion.
+ */
+function pirec_base_form_node_transaccion_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $form_state)
+{
+    $residuo_nid = (int) \Drupal::request()->query->get('residuo_nid');
+    if (!$residuo_nid) {
+        return;
+    }
+
+    $residuo = \Drupal\node\Entity\Node::load($residuo_nid);
+    if (!$residuo || $residuo->bundle() !== 'residuo') {
+        return;
+    }
+
+    $current_uid = \Drupal::currentUser()->id();
+    $generador_uid = $residuo->get('field_empresa_generadora')->target_id;
+    $cantidad = $residuo->get('field_cantidad_kg')->value;
+    $precio = $residuo->get('field_precio_cop_kg')->value;
+
+    // Pre-llenar campos ocultos (no editables).
+    $form['title']['#access'] = false;
+
+    if (isset($form['field_residuo_ref'])) {
+        $residuo_entity = $residuo;
+        $form['field_residuo_ref']['widget'][0]['target_id']['#default_value'] = $residuo_entity;
+        $form['field_residuo_ref']['#access'] = false;
+    }
+
+    if (isset($form['field_tx_generador']) && $generador_uid) {
+        $generador = \Drupal\user\Entity\User::load($generador_uid);
+        $form['field_tx_generador']['widget'][0]['target_id']['#default_value'] = $generador;
+        $form['field_tx_generador']['#access'] = false;
+    }
+
+    if (isset($form['field_tx_reciclador'])) {
+        $reciclador = \Drupal\user\Entity\User::load($current_uid);
+        $form['field_tx_reciclador']['widget'][0]['target_id']['#default_value'] = $reciclador;
+        $form['field_tx_reciclador']['#access'] = false;
+    }
+
+    // Ocultar siempre; el presave asigna el termino correctamente.
+    if (isset($form['field_tx_estado'])) {
+        $form['field_tx_estado']['#access'] = false;
+    }
+
+    // Pre-llenar campos editables (cantidad y precio).
+    if (isset($form['field_tx_cantidad']) && $cantidad !== NULL) {
+        $form['field_tx_cantidad']['widget'][0]['value']['#default_value'] = $cantidad;
+    }
+
+    if (isset($form['field_tx_precio']) && $precio !== NULL) {
+        $form['field_tx_precio']['widget'][0]['value']['#default_value'] = $precio;
+    }
+
+    $form['#attributes']['class'][] = 'pirec-form';
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter().
+ *
+ * En la edicion de transaccion: titulo y residuo visibles pero deshabilitados;
+ * generador y reciclador ocultos.
+ */
+function pirec_base_form_node_transaccion_edit_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $form_state)
+{
+    $form['title']['#disabled'] = true;
+
+    if (isset($form['field_residuo_ref'])) {
+        $form['field_residuo_ref']['widget'][0]['target_id']['#disabled'] = true;
+    }
+
+    if (isset($form['field_tx_generador'])) {
+        $form['field_tx_generador']['#access'] = false;
+    }
+
+    if (isset($form['field_tx_reciclador'])) {
+        $form['field_tx_reciclador']['#access'] = false;
+    }
+
     $form['#attributes']['class'][] = 'pirec-form';
 }
 
