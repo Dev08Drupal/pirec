@@ -52,7 +52,8 @@
         "drupal/sdc_display": "^2.0@beta",
         "drupal/core-project-message": "11.3.8",
         "drupal/block_field": "^1.0@RC",
-        "drupal/gin_login": "^2.1"
+        "drupal/gin_login": "^2.1",
+        "drupal/email_registration": "^2.0@RC"
     },
     "require-dev": {
         "drupal/core-dev": "^11"
