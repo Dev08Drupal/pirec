@@ -1,0 +1,8 @@
+{% extends "page.html.twig" %}
+
+{% block main_content %}
+	{% embed 'pirec:user-pages' with {
+        main_content: page.content,
+        extra_classes: 'user-pages__login',
+      } only %}{% endembed %}
+{% endblock %}

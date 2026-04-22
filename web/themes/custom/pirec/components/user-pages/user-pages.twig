@@ -1,0 +1,18 @@
+{#
+/**
+ * @file
+ * Template for user pages.
+ */
+#}
+
+{% set wrapper_classes = [
+  'user-pages__form',
+  extra_classes ?: '',
+  'flex flex-col sm:mx-auto sm:w-full sm:max-w-[768px] px-6 py-6 shadow-sm rounded-lg sm:px-6',
+] %}
+
+{% block main_content %}
+	<div class="{{ wrapper_classes|join(' ')|trim }}">
+		{{ main_content }}
+	</div>
+{% endblock %}

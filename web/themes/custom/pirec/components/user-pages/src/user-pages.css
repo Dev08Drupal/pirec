@@ -1,0 +1,48 @@
+@reference "../../../src/main.css";
+
+.page {
+  --user-pages-pages-background-color: var(--theme-base-200);
+
+  --user-pages-form-background-color: var(--theme-base);
+
+  --user-pages-spacing: var(--theme-spacing);
+  --user-pages-spacing-8x: calc(var(--user-pages-spacing) * 8);
+  --user-pages-spacing-24x: calc(var(--user-pages-spacing) * 24);
+
+  background-color: var(--user-pages-pages-background-color);
+  min-height: 100vh;
+
+  main.content.container {
+    padding-top: var(--user-pages-spacing-24x);
+
+    .container {
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    .user-pages__form {
+      background-color: var(--user-pages-form-background-color);
+      row-gap: var(--user-pages-spacing-8x);
+      .form-actions {
+        text-align: center;
+      }
+      &.user-pages__profile {
+        .header-user {
+          @apply rounded-sm p-4;
+          background: var(--theme-secondary);
+          .block-field-blockuseruseruser-picture {
+            @apply h-full;
+            .field--name-user-picture {
+              @apply aspect-square rounded-full;
+              padding: 0.5rem;
+              border: solid 2px var(--color-primary);
+              img {
+                @apply h-full w-full object-cover rounded-full;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

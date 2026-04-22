@@ -17,6 +17,16 @@
     "file": "vendor/theme-change_index_commonjs-module.js",
     "name": "vendor/theme-change_index_commonjs-module"
   },
+  "components/menu/src/menu.css": {
+    "file": "components/menu/menu.css",
+    "src": "components/menu/src/menu.css",
+    "isEntry": true
+  },
+  "components/user-pages/src/user-pages.css": {
+    "file": "components/user-pages/user-pages.css",
+    "src": "components/user-pages/src/user-pages.css",
+    "isEntry": true
+  },
   "src/ckeditor.css": {
     "file": "ckeditor.css",
     "src": "src/ckeditor.css",

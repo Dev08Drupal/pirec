@@ -1,0 +1,10 @@
+.menu {
+  .menu-item {
+    & > a.is-active {
+      color: var(--menu-active-fg);
+      background-color: var(--menu-active-bg);
+      background-size: auto, calc(var(--noise) * 100%);
+      background-image: none, var(--fx-noise);
+    }
+  }
+}
