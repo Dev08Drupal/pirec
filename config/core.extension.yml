@@ -65,6 +65,7 @@ module:
   page_cache: 0
   path: 0
   path_alias: 0
+  pirec_base: 0
   private_message: 0
   private_message_notify: 0
   redirect: 0

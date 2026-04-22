@@ -1,6 +1,6 @@
 uuid: 19cde8cf-b4b4-401f-b5c2-c324cd791db4
 langcode: es
-status: true
+status: false
 dependencies:
   module:
     - search

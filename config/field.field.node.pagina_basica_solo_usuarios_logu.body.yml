@@ -1,0 +1,26 @@
+uuid: 2b9950eb-3649-4c7c-8250-1b5aac1a8a0e
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.body
+    - node.type.pagina_basica_solo_usuarios_logu
+  module:
+    - text
+_core:
+  default_config_hash: KHu9I-pR4FnP79crRJ5gVD_1mKGSZcJsdIm9bn64iFg
+id: node.pagina_basica_solo_usuarios_logu.body
+field_name: body
+entity_type: node
+bundle: pagina_basica_solo_usuarios_logu
+label: Cuerpo
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: true
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary

@@ -1,0 +1,35 @@
+uuid: 7443d623-4143-411f-8a31-94b69727ada2
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.pagina_basica_solo_usuarios_logu.body
+    - field.field.node.pagina_basica_solo_usuarios_logu.field_bloque
+    - node.type.pagina_basica_solo_usuarios_logu
+  module:
+    - text
+    - user
+_core:
+  default_config_hash: 8BgdRtLbtQ0F__o0FHSH0Mx5fvXOra9tfT1GmNKbRYw
+id: node.pagina_basica_solo_usuarios_logu.teaser
+targetEntityType: node
+bundle: pagina_basica_solo_usuarios_logu
+mode: teaser
+content:
+  body:
+    type: text_summary_or_trimmed
+    label: hidden
+    settings:
+      trim_length: 600
+    third_party_settings: {  }
+    weight: 100
+    region: content
+  links:
+    weight: 101
+    region: content
+hidden:
+  field_bloque: true
+  langcode: true
+  private_message_link: true
+  search_api_excerpt: true

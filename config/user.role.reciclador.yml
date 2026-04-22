@@ -2,7 +2,10 @@ uuid: 7a8ec71d-3bd5-4e49-960f-bc0d3f2afb87
 langcode: es
 status: true
 dependencies:
+  config:
+    - node.type.transaccion
   module:
+    - node
     - private_message
 id: reciclador
 label: Reciclador
@@ -10,4 +13,7 @@ weight: 5
 is_admin: false
 permissions:
   - 'access user profiles'
+  - 'create transaccion content'
+  - 'delete own transaccion content'
+  - 'edit own transaccion content'
   - 'use private messaging system'

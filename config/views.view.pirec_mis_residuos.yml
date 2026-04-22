@@ -11,6 +11,9 @@ dependencies:
     - node.type.residuo
     - system.menu.main
     - taxonomy.vocabulary.estado_residuo
+    - user.role.administrador_pirec
+    - user.role.administrator
+    - user.role.generador
   module:
     - node
     - taxonomy
@@ -480,9 +483,12 @@ display:
           sort_asc_label: Asc
           sort_desc_label: Desc
       access:
-        type: perm
+        type: role
         options:
-          perm: 'access content'
+          role:
+            administrator: administrator
+            generador: generador
+            administrador_pirec: administrador_pirec
       cache:
         type: tag
         options: {  }
@@ -631,7 +637,7 @@ display:
         - url.query_args
         - user
         - 'user.node_grants:view'
-        - user.permissions
+        - user.roles
       tags:
         - 'config:field.storage.node.field_cantidad_kg'
         - 'config:field.storage.node.field_estado_del_residuo'
@@ -664,7 +670,7 @@ display:
         - url.query_args
         - user
         - 'user.node_grants:view'
-        - user.permissions
+        - user.roles
       tags:
         - 'config:field.storage.node.field_cantidad_kg'
         - 'config:field.storage.node.field_estado_del_residuo'

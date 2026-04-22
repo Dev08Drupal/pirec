@@ -17,8 +17,13 @@ function pirec_base_node_presave(\Drupal\node\NodeInterface $node)
     // --- Lógica para residuos nuevos ---
     if ($node->bundle() === 'residuo' && $node->isNew()) {
         $uid = \Drupal::currentUser()->id();
-        $node->set('field_empresa', $uid);
-        $node->set('field_estado_residuo', 'disponible');
+        $node->set('field_empresa_generadora', $uid);
+        $terms = \Drupal::entityTypeManager()
+            ->getStorage('taxonomy_term')
+            ->loadByProperties(['name' => 'Disponible', 'vid' => 'estado_residuo']);
+        if ($term = reset($terms)) {
+            $node->set('field_estado_del_residuo', $term->id());
+        }
     }
 
     // --- Cálculo automático de campos derivados en transacciones ---
@@ -49,7 +54,7 @@ function pirec_base_node_view(array &$build, $node, $display, $view_mode)
 {
 
     if ($node->bundle() === 'residuo') {
-        $generador_uid = $node->get('field_empresa')->target_id;
+        $generador_uid = $node->get('field_empresa_generadora')->target_id;
 
         $build['contactar_btn'] = [
             '#type'       => 'link',
@@ -61,6 +66,54 @@ function pirec_base_node_view(array &$build, $node, $display, $view_mode)
             '#attributes' => ['class' => ['btn', 'btn-success', 'btn-sm']],
         ];
     }
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter().
+ *
+ * Oculta campos autogestionados en el formulario de creación de residuos.
+ */
+function pirec_base_form_node_residuo_form_alter(&$form)
+{
+    $form['field_empresa_generadora']['#access'] = false;
+    $form['field_estado_del_residuo']['#access'] = false;
+    $form['#attributes']['class'][] = 'pirec-form';
+}
+
+/**
+ * Implements hook_form_alter().
+ *
+ * Preselecciona y bloquea el destinatario en el formulario de mensaje privado
+ * cuando se llega con ?uid=X desde el botón 'Contactar generador'.
+ */
+function pirec_base_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id)
+{
+    if (!isset($form['members'])) {
+        return;
+    }
+    $uid = (int) \Drupal::request()->query->get('uid');
+    if (!$uid) {
+        return;
+    }
+    $user = \Drupal\user\Entity\User::load($uid);
+    if (!$user) {
+        return;
+    }
+    $form['members']['widget']['target_id']['#default_value'] = $user;
+    $form['members']['widget']['target_id']['#disabled'] = true;
+}
+
+/**
+ * Implements hook_node_access().
+ *
+ * Niega acceso a usuarios anónimos al tipo de contenido restringido.
+ */
+function pirec_base_node_access(\Drupal\node\NodeInterface $node, $op, \Drupal\Core\Session\AccountInterface $account)
+{
+    if ($node->bundle() === 'pagina_basica_solo_usuarios_logu' && $account->isAnonymous()) {
+        return \Drupal\Core\Access\AccessResult::forbidden()->cachePerUser();
+    }
+    return \Drupal\Core\Access\AccessResult::neutral();
 }
 
 /**

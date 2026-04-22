@@ -8,12 +8,14 @@ dependencies:
     - field.field.node.residuo.field_cantidad_kg
     - field.field.node.residuo.field_empresa_generadora
     - field.field.node.residuo.field_estado_del_residuo
-    - field.field.node.residuo.field_imagen
+    - field.field.node.residuo.field_image
     - field.field.node.residuo.field_precio_cop_kg
     - field.field.node.residuo.field_tipo_de_material
     - field.field.node.residuo.field_zona_localidad
+    - image.style.medium
     - node.type.residuo
   module:
+    - image
     - text
     - user
 id: node.residuo.teaser
@@ -29,6 +31,17 @@ content:
     third_party_settings: {  }
     weight: 0
     region: content
+  field_image:
+    type: image
+    label: hidden
+    settings:
+      image_link: content
+      image_style: medium
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: -1
+    region: content
   links:
     settings: {  }
     third_party_settings: {  }
@@ -38,7 +51,6 @@ hidden:
   field_cantidad_kg: true
   field_empresa_generadora: true
   field_estado_del_residuo: true
-  field_imagen: true
   field_precio_cop_kg: true
   field_tipo_de_material: true
   field_zona_localidad: true

@@ -1,0 +1,57 @@
+uuid: cfe638f6-1e0c-45d9-b296-1d2969c21292
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.pagina_basica_solo_usuarios_logu.body
+    - field.field.node.pagina_basica_solo_usuarios_logu.field_bloque
+    - node.type.pagina_basica_solo_usuarios_logu
+  module:
+    - entity_reference_revisions
+    - sdc_display
+    - text
+    - user
+third_party_settings:
+  sdc_display:
+    enabled: false
+    component:
+      machine_name: ''
+    mappings:
+      static:
+        props: {  }
+        slots: {  }
+      dynamic:
+        props: {  }
+        slots: {  }
+_core:
+  default_config_hash: M_Y8L5tfmhx7DR143E05YyZSpvgil6VFvqcfBWykalg
+id: node.pagina_basica_solo_usuarios_logu.default
+targetEntityType: node
+bundle: pagina_basica_solo_usuarios_logu
+mode: default
+content:
+  body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+  field_bloque:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 102
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 101
+    region: content
+hidden:
+  langcode: true
+  private_message_link: true
+  search_api_excerpt: true

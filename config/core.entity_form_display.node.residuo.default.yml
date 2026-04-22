@@ -7,13 +7,14 @@ dependencies:
     - field.field.node.residuo.field_cantidad_kg
     - field.field.node.residuo.field_empresa_generadora
     - field.field.node.residuo.field_estado_del_residuo
-    - field.field.node.residuo.field_imagen
+    - field.field.node.residuo.field_image
     - field.field.node.residuo.field_precio_cop_kg
     - field.field.node.residuo.field_tipo_de_material
     - field.field.node.residuo.field_zona_localidad
+    - image.style.thumbnail
     - node.type.residuo
   module:
-    - media_library
+    - image
     - path
     - text
 id: node.residuo.default
@@ -23,7 +24,7 @@ mode: default
 content:
   body:
     type: text_textarea_with_summary
-    weight: 5
+    weight: 6
     region: content
     settings:
       rows: 9
@@ -39,40 +40,41 @@ content:
     third_party_settings: {  }
   field_cantidad_kg:
     type: number
-    weight: 2
+    weight: 3
     region: content
     settings:
       placeholder: ''
     third_party_settings: {  }
   field_estado_del_residuo:
     type: options_select
-    weight: 16
+    weight: 12
     region: content
     settings: {  }
     third_party_settings: {  }
-  field_imagen:
-    type: media_library_widget
-    weight: 6
+  field_image:
+    type: image_image
+    weight: 1
     region: content
     settings:
-      media_types: {  }
+      progress_indicator: throbber
+      preview_image_style: thumbnail
     third_party_settings: {  }
   field_precio_cop_kg:
     type: number
-    weight: 3
+    weight: 4
     region: content
     settings:
       placeholder: ''
     third_party_settings: {  }
   field_tipo_de_material:
     type: options_select
-    weight: 1
+    weight: 2
     region: content
     settings: {  }
     third_party_settings: {  }
   field_zona_localidad:
     type: options_select
-    weight: 4
+    weight: 5
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -91,7 +93,7 @@ content:
     third_party_settings: {  }
   status:
     type: boolean_checkbox
-    weight: 12
+    weight: 13
     region: content
     settings:
       display_label: true

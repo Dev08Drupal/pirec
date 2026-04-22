@@ -2,7 +2,10 @@ uuid: cb5f6abc-c359-46be-a38c-25e2efc733fb
 langcode: es
 status: true
 dependencies:
+  config:
+    - node.type.residuo
   module:
+    - node
     - private_message
 id: generador
 label: Generador
@@ -10,4 +13,7 @@ weight: 4
 is_admin: false
 permissions:
   - 'access user profiles'
+  - 'create residuo content'
+  - 'delete own residuo content'
+  - 'edit own residuo content'
   - 'use private messaging system'

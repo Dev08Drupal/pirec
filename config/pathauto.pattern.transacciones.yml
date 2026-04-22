@@ -1,0 +1,22 @@
+uuid: 0852e7ec-6e6b-4ac2-8ef5-9e989d084be9
+langcode: es
+status: true
+dependencies:
+  module:
+    - node
+id: transacciones
+label: Transacciones
+type: 'canonical_entities:node'
+pattern: '/trazabilidad/[node:title]'
+selection_criteria:
+  4b1ff889-e702-4103-a4d5-f655d9a7287f:
+    id: 'entity_bundle:node'
+    negate: false
+    uuid: 4b1ff889-e702-4103-a4d5-f655d9a7287f
+    context_mapping:
+      node: node
+    bundles:
+      transaccion: transaccion
+selection_logic: and
+weight: -5
+relationships: {  }

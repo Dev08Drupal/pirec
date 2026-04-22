@@ -1,5 +1,10 @@
-name: Pirec Base
+name: "PIREC Base"
 type: module
-description: "Provides base functionality for Pirec modules."
-package: "Pirec"
+description: "Lógica de negocio central para la plataforma PIREC"
+package: PIREC
 core_version_requirement: ^11
+dependencies:
+  - drupal:node
+  - drupal:user
+  - drupal:views
+  - private_message:private_message
