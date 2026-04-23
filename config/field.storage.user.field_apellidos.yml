@@ -1,0 +1,21 @@
+uuid: 2bb38128-7986-492e-96db-26fb62c8e2f5
+langcode: es
+status: true
+dependencies:
+  module:
+    - user
+id: user.field_apellidos
+field_name: field_apellidos
+entity_type: user
+type: string
+settings:
+  max_length: 255
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

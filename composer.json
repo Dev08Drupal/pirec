@@ -53,7 +53,8 @@
         "drupal/core-project-message": "11.3.8",
         "drupal/block_field": "^1.0@RC",
         "drupal/gin_login": "^2.1",
-        "drupal/email_registration": "^2.0@RC"
+        "drupal/email_registration": "^2.0@RC",
+        "drupal/field_group": "^4.0"
     },
     "require-dev": {
         "drupal/core-dev": "^11"

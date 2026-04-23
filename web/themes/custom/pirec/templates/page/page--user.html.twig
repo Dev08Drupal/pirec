@@ -3,6 +3,7 @@
 {% block main_content %}
   {% embed 'pirec:user-pages' with {
       main_content: page.content,
+      extra_classes: 'user-pages__profile',
   } only %}
   {% endembed %}
 {% endblock %}

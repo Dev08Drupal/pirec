@@ -4,9 +4,11 @@ status: true
 dependencies:
   config:
     - core.entity_view_mode.user.private_message_author
+    - field.field.user.user.field_apellidos
     - field.field.user.user.field_direccion
     - field.field.user.user.field_logo_empresa
     - field.field.user.user.field_nit
+    - field.field.user.user.field_nombre
     - field.field.user.user.field_razon_social
     - field.field.user.user.field_sector_industrial
     - field.field.user.user.field_telefono
@@ -31,9 +33,11 @@ content:
     weight: 0
     region: content
 hidden:
+  field_apellidos: true
   field_direccion: true
   field_logo_empresa: true
   field_nit: true
+  field_nombre: true
   field_razon_social: true
   field_sector_industrial: true
   field_telefono: true

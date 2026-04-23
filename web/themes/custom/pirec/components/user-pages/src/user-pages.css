@@ -27,17 +27,49 @@
         text-align: center;
       }
       &.user-pages__profile {
-        .header-user {
-          @apply rounded-sm p-4;
-          background: var(--theme-secondary);
-          .block-field-blockuseruseruser-picture {
-            @apply h-full;
-            .field--name-user-picture {
-              @apply aspect-square rounded-full;
-              padding: 0.5rem;
-              border: solid 2px var(--color-primary);
-              img {
-                @apply h-full w-full object-cover rounded-full;
+        article {
+          @apply grid;
+          grid-template-columns: 1fr;
+          gap: 1rem;
+          @media (min-width: theme(--breakpoint-md)) {
+            grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+          }
+          .info-contenedor {
+            @apply rounded-md p-4 grid;
+            background: var(--theme-info-content);
+            border: solid 1px var(--theme-base-content-soft);
+            gap: 8px;
+
+            &.info-usuario,
+            &.info-empresa {
+              .field--type-image {
+                height: 9.375rem;
+                width: 9.375rem;
+                border: solid 1px var(--theme-primary);
+                @apply m-auto rounded-full p-1;
+                img {
+                  @apply w-full h-full object-cover rounded-full;
+                }
+              }
+              .field--type-string,
+              .field--type-telephone {
+                @apply w-full text-center badge badge-accent;
+                .field__label {
+                  @apply text-lg font-semibold;
+                }
+              }
+              .js-form-item {
+                @apply text-center badge badge-success block w-full;
+                --size: normal;
+                .label {
+                  @apply text-lg font-semibold;
+                }
+              }
+              .field--name-field-razon-social,
+              .field--name-field-direccion,
+              .field--name-field-sector-industrial {
+                @apply block;
+                --size: normal;
               }
             }
           }
