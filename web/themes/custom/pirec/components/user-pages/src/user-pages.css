@@ -75,6 +75,81 @@
           }
         }
       }
+
+      &.user-pages__edit {
+        .user-form {
+          .field-group-tabs-wrapper {
+            .horizontal-tabs {
+              @apply flex flex-wrap;
+              float: none;
+              border: none;
+
+              .horizontal-tabs-list {
+                @apply grid w-full list-none m-0 p-0 items-end;
+                gap: 0.25rem;
+                background-color: transparent;
+                border-bottom: none;
+                grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+
+                li.horizontal-tab-button {
+                  @apply relative cursor-pointer rounded-t-lg px-4 py-2 text-center;
+                  background-color: var(--theme-base-200);
+                  border: 1px solid var(--theme-base-300);
+                  border-bottom: none;
+                  &:hover {
+                    background-color: var(--theme-base);
+                    a {
+                      color: var(--theme-primary);
+                    }
+                  }
+
+                  a {
+                    @apply no-underline font-medium text-sm p-0;
+                    color: var(--theme-base-content-soft);
+                    &:hover {
+                      background-color: transparent;
+                    }
+                    strong {
+                      @apply font-medium;
+                    }
+                  }
+
+                  &.selected {
+                    background-color: var(--theme-base);
+                    z-index: 1;
+
+                    &::after {
+                      content: "";
+                      position: absolute;
+                      bottom: -1px;
+                      left: 0;
+                      right: 0;
+                      height: 2px;
+                      background-color: var(--theme-base);
+                    }
+
+                    a {
+                      color: var(--theme-primary);
+                    }
+                  }
+                }
+              }
+
+              .horizontal-tabs-panes {
+                @apply w-full p-6 rounded-b-lg rounded-tr-lg;
+                background-color: var(--theme-base);
+                border: 1px solid var(--theme-base-300);
+
+                details.horizontal-tabs-pane {
+                  > summary {
+                    display: none;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
   }
 }
