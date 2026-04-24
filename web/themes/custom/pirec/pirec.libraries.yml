@@ -17,3 +17,5 @@ custom-styles:
   css:
     theme:
       dist/custom-styles.css: {}
+  js:
+    dist/custom-styles.js: { attributes: { type: module } }

@@ -37,6 +37,12 @@
     "src": "src/custom-styles.css",
     "isEntry": true
   },
+  "src/custom-styles.ts": {
+    "file": "custom-styles.js",
+    "name": "custom-styles",
+    "src": "src/custom-styles.ts",
+    "isEntry": true
+  },
   "src/main.css": {
     "file": "main.css",
     "src": "src/main.css",

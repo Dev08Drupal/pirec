@@ -1,0 +1,13 @@
+select
+select-ghost
+select-sm
+select-xs
+select-md
+select-lg
+select-primary
+select-secondary
+select-accent
+select-success
+select-warning
+select-error
+select-info

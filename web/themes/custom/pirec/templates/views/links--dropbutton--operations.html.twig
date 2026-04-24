@@ -1,0 +1,44 @@
+{#
+  Renders dropbutton operations as a DaisyUI select + modal for destructive actions.
+  Template: links--dropbutton--operations.html.twig
+#}
+{% if links %}
+  {% set select_id = 'ops-select-' ~ loop.index|default(random()) %}
+  {% set modal_id = 'ops-modal-' ~ loop.index|default(random()) %}
+
+  <select
+    class="select select-ghost select-sm w-full max-w-[10rem] pirec-ops-select"
+    data-modal-id="{{ modal_id }}"
+  >
+    <option disabled selected>{{ 'Acciones'|t }}</option>
+    {% for item in links %}
+      {% if item.link %}
+        {% set url = item.link['#url'].toString() %}
+        {% set is_delete = '/delete' in url %}
+        <option
+          value="{{ url }}"
+          {% if is_delete %}data-action="delete"{% endif %}
+        >
+          {{ item.link['#title'] }}
+        </option>
+      {% endif %}
+    {% endfor %}
+  </select>
+
+  {# DaisyUI modal de confirmación para eliminar #}
+  <dialog id="{{ modal_id }}" class="modal">
+    <div class="modal-box">
+      <h3 class="text-lg font-bold">{{ 'Confirmar eliminación'|t }}</h3>
+      <p class="py-4 pirec-modal-message">{{ '¿Estás seguro de que deseas eliminar este elemento? Esta acción no se puede deshacer.'|t }}</p>
+      <div class="modal-action">
+        <form method="dialog">
+          <button class="btn btn-ghost">{{ 'Cancelar'|t }}</button>
+        </form>
+        <a class="btn btn-error pirec-modal-confirm" href="#">{{ 'Eliminar'|t }}</a>
+      </div>
+    </div>
+    <form method="dialog" class="modal-backdrop">
+      <button>{{ 'Cerrar'|t }}</button>
+    </form>
+  </dialog>
+{% endif %}
