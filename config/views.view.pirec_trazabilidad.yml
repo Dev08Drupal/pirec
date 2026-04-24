@@ -1291,7 +1291,7 @@ display:
           plugin_id: text
           empty: false
           content:
-            value: '<a href="/trazabilidad">Ver todas </a>'
+            value: "<h2>Últimas transacciones</h2>\r\n<a class=\"btn btn-primary\" href=\"/trazabilidad\">Ver todas </a>"
             format: full_html
           tokenize: false
       display_extenders: {  }

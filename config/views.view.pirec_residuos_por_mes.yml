@@ -202,11 +202,11 @@ display:
               data_providers:
                 created:
                   enabled: false
-                  color: '#40916C'
+                  color: '#40916c'
                   weight: 0
                 field_cantidad_kg:
                   enabled: true
-                  color: '#40916C'
+                  color: '#40916c'
                   weight: 1
             display:
               title: 'Residuos publicados por mes'
@@ -237,7 +237,7 @@ display:
               color_changer: false
               figure_caption: ''
               chart_summary: ''
-              accessible_table: collapsible
+              accessible_table: disabled
               accessible_table_button_text: ''
               accessible_table_button_class: ''
             xaxis:
@@ -251,13 +251,6 @@ display:
               suffix: ''
               decimal_count: ''
               labels_rotation: '0'
-            library_config:
-              xaxis:
-                autoskip: false
-                horizontal_axis_title_align: center
-              yaxis:
-                vertical_axis_title_align: center
-            library_type_options: {  }
       row:
         type: fields
       query:

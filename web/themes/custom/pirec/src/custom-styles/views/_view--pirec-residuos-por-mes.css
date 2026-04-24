@@ -1,0 +1,4 @@
+.pirec-residuos-por-mes {
+  @apply mb-5 rounded-md p-4;
+  background: var(--theme-info-content);
+}

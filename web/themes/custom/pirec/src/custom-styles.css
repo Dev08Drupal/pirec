@@ -1,3 +1,5 @@
 /* Views styles */
 @import "./custom-styles/views/_view--pirec-buscar-residuos.css";
 @import "./custom-styles/views/_view--pirec-trazabilidad.css";
+@import "./custom-styles/views/_view--pirec-dashboard.css";
+@import "./custom-styles/views/_view--pirec-residuos-por-mes.css";

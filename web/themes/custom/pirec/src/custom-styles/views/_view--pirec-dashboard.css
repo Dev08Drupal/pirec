@@ -1,0 +1,24 @@
+.pirec-dashboard {
+  @apply mb-5;
+  .view-content {
+    .views-row {
+      @apply grid gap-4 mt-3;
+      grid-template-columns: 1fr;
+      @media (min-width: theme(--breakpoint-md)) {
+        grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+      }
+
+      .views-field {
+        @apply rounded-md p-4 grid;
+        background: var(--theme-info-content);
+        border-left: 3px solid var(--theme-primary);
+        .field-content {
+          @apply text-xl font-semibold;
+          @media (min-width: theme(--breakpoint-md)) {
+            @apply text-3xl;
+          }
+        }
+      }
+    }
+  }
+}
