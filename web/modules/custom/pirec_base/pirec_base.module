@@ -93,6 +93,7 @@ function pirec_base_node_view(array &$build, $node, $display, $view_mode)
                 ['uid' => $generador_uid]
             ),
             '#attributes' => ['class' => ['btn', 'btn-success', 'btn-sm']],
+            '#weight'     => 100,
         ];
 
         $build['iniciar_transaccion_btn'] = [
@@ -103,7 +104,8 @@ function pirec_base_node_view(array &$build, $node, $display, $view_mode)
                 ['node_type' => 'transaccion'],
                 ['query' => ['residuo_nid' => $node->id()]]
             ),
-            '#attributes' => ['class' => ['btn', 'btn-primary', 'btn-sm']],
+            '#attributes' => ['class' => ['btn', 'btn-warning', 'btn-sm']],
+            '#weight'     => 101,
         ];
     }
 }

@@ -1,0 +1,11 @@
+uuid: fd984749-59c8-4617-9075-ab82ce7c7b66
+langcode: es
+status: true
+dependencies:
+  config:
+    - node.type.residuo
+id: node.residuo
+target_entity_type_id: node
+target_bundle: residuo
+default_langcode: site_default
+language_alterable: false

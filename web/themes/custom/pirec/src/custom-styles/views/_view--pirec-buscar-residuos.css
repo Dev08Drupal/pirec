@@ -20,4 +20,50 @@
       }
     }
   }
+
+  .view-content {
+    @apply grid gap-4 mt-3;
+    grid-template-columns: 1fr;
+    @media (min-width: theme(--breakpoint-md)) {
+      grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    }
+    .views-row {
+      @apply rounded-md p-4;
+      background: var(--theme-info-content);
+      border-top: 3px solid var(--theme-primary);
+      article {
+        h2 {
+          @apply hidden;
+        }
+        > div {
+          @apply grid;
+          gap: 5px;
+          .field--name-field-tipo-de-material {
+            @apply text-xl font-semibold;
+          }
+          .field--label-inline {
+            @apply flex;
+            gap: 5px;
+            .field__label {
+              @apply font-semibold;
+            }
+          }
+          .field--name-field-empresa-generadora {
+            .field__item {
+              a {
+                @apply link link-info;
+              }
+            }
+          }
+          .field--name-field-estado-del-residuo {
+            @apply badge badge-info;
+          }
+          .field--name-field-precio-cop-kg {
+            @apply text-xl font-semibold;
+            color: var(--theme-primary);
+          }
+        }
+      }
+    }
+  }
 }

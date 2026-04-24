@@ -323,6 +323,7 @@ display:
           replica: false
           query_tags: {  }
       relationships: {  }
+      css_class: ''
       use_ajax: true
       header:
         area:
