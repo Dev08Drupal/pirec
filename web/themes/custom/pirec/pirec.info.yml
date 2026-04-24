@@ -19,6 +19,7 @@ regions:
 libraries:
   - pirec/init
   - pirec/main
+  - pirec/custom-styles
 ckeditor5-stylesheets:
   - dist/ckeditor.css
 css_variables_customizer:

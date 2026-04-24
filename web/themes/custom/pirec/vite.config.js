@@ -128,6 +128,7 @@ export default defineConfig(({ command, mode }) => {
           resolve(__dirname, 'src/main.ts'),
           resolve(__dirname, 'src/main.css'),
           resolve(__dirname, 'src/ckeditor.css'),
+          resolve(__dirname, 'src/custom-styles.css'),
           ...inputDeclaration
         ],
         output: {

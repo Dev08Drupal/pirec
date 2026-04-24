@@ -1,0 +1,23 @@
+@import "../../main.css";
+
+.pirec-buscar-residuos {
+  .views-exposed-form {
+    @apply grid gap-4;
+    @media (min-width: theme(--breakpoint-md)) {
+      grid-template-columns: 3fr 3fr 1fr;
+    }
+
+    .js-form-item {
+      @apply m-0;
+    }
+    .form-actions {
+      align-content: end;
+      text-align: center;
+      .button {
+        &[name="reset"] {
+          @apply btn btn-warning;
+        }
+      }
+    }
+  }
+}

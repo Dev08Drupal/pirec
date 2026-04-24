@@ -32,6 +32,11 @@
     "src": "src/ckeditor.css",
     "isEntry": true
   },
+  "src/custom-styles.css": {
+    "file": "custom-styles.css",
+    "src": "src/custom-styles.css",
+    "isEntry": true
+  },
   "src/main.css": {
     "file": "main.css",
     "src": "src/main.css",
