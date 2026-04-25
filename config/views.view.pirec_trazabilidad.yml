@@ -15,7 +15,6 @@ dependencies:
     - taxonomy.vocabulary.estado_de_transaccion
     - user.role.administrador_pirec
     - user.role.administrator
-    - user.role.generador
     - user.role.reciclador
   module:
     - better_exposed_filters
@@ -621,7 +620,6 @@ display:
         options:
           role:
             administrator: administrator
-            generador: generador
             reciclador: reciclador
             administrador_pirec: administrador_pirec
       cache:

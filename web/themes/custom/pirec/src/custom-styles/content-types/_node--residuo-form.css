@@ -1,0 +1,36 @@
+/* Crear */
+.node-residuo-form {
+  .field--name-body {
+    .form-item {
+      #edit-body-0-format {
+        @apply hidden;
+      }
+    }
+  }
+  .form-type-vertical-tabs {
+    @apply hidden;
+  }
+  .form-actions {
+    @apply text-center;
+  }
+}
+
+/* Editar */
+.node-residuo-edit-form {
+  .field--name-body {
+    .form-item {
+      #edit-body-0-format {
+        @apply hidden;
+      }
+    }
+  }
+  .form-type-vertical-tabs {
+    @apply hidden;
+  }
+  .form-actions {
+    @apply text-center;
+    .button--danger {
+      @apply btn btn-error;
+    }
+  }
+}

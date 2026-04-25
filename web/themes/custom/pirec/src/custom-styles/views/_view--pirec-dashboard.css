@@ -6,6 +6,7 @@
       grid-template-columns: 1fr;
       @media (min-width: theme(--breakpoint-md)) {
         grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+        max-width: 100%;
       }
 
       .views-field {

@@ -16,6 +16,14 @@ function pirec_base_node_presave(\Drupal\node\NodeInterface $node)
 
     // --- Lógica para residuos nuevos ---
     if ($node->bundle() === 'residuo' && $node->isNew()) {
+        // Título automático RX-001, RX-002, …
+        $count = \Drupal::entityQuery('node')
+            ->condition('type', 'residuo')
+            ->accessCheck(FALSE)
+            ->count()
+            ->execute();
+        $node->setTitle('RX-' . str_pad($count + 1, 3, '0', STR_PAD_LEFT));
+
         $uid = \Drupal::currentUser()->id();
         $node->set('field_empresa_generadora', $uid);
         $terms = \Drupal::entityTypeManager()
@@ -120,6 +128,21 @@ function pirec_base_node_view(array &$build, $node, $display, $view_mode)
  */
 function pirec_base_form_node_residuo_form_alter(&$form)
 {
+    $form['title']['#access'] = false;
+    $form['field_empresa_generadora']['#access'] = false;
+    $form['field_estado_del_residuo']['#access'] = false;
+    $form['#attributes']['class'][] = 'pirec-form';
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter().
+ *
+ * En la edición de residuo: título visible pero deshabilitado.
+ */
+function pirec_base_form_node_residuo_edit_form_alter(&$form)
+{
+    $form['title']['#access'] = true;
+    $form['title']['widget'][0]['value']['#disabled'] = true;
     $form['field_empresa_generadora']['#access'] = false;
     $form['field_estado_del_residuo']['#access'] = false;
     $form['#attributes']['class'][] = 'pirec-form';
