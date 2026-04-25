@@ -1,9 +1,12 @@
 chat_notifications:
   version: 1.x
+  js:
+    js/chat-notifications.js: {}
   css:
     theme:
       css/chat-notifications.css: {}
   dependencies:
+    - core/drupal
     - private_message/notification_block_script
     - core/once
 

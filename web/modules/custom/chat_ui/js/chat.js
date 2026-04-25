@@ -46,6 +46,49 @@
   const $sidebar         = document.getElementById('chat-sidebar');
   const $chatMain        = document.getElementById('chat-main');
 
+  // ── Notificaciones ─────────────────────────────────────────────────────────
+
+  /** Solicita permiso de notificaciones del navegador tras interacción */
+  function requestNotificationPermission() {
+    if ('Notification' in window && Notification.permission === 'default') {
+      Notification.requestPermission();
+    }
+  }
+
+  /** Genera un sonido "ping" suave con Web Audio API (sin archivos externos) */
+  function playNotificationSound() {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const t   = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(880, t);
+      osc.frequency.setValueAtTime(660, t + 0.1);
+      gain.gain.setValueAtTime(0, t);
+      gain.gain.linearRampToValueAtTime(0.15, t + 0.02);
+      gain.gain.setValueAtTime(0.15, t + 0.1);
+      gain.gain.linearRampToValueAtTime(0, t + 0.4);
+      osc.start(t);
+      osc.stop(t + 0.4);
+    } catch (_) {}
+  }
+
+  /** Muestra notificación del navegador si la pestaña no está enfocada */
+  function showBrowserNotification(senderName, text) {
+    if (!('Notification' in window) || Notification.permission !== 'granted') return;
+    if (document.hasFocus()) return;
+    const n = new Notification('Nuevo mensaje de ' + senderName, {
+      body: text.length > 80 ? text.slice(0, 80) + '…' : text,
+      icon: window.location.origin + '/favicon.ico',
+      tag: 'chat-ui-message',
+    });
+    n.onclick = () => { window.focus(); n.close(); };
+    setTimeout(() => n.close(), 5000);
+  }
+
   // ── Utilidades ─────────────────────────────────────────────────────────────
 
   /** GET con credenciales de sesión Drupal */
@@ -171,8 +214,10 @@
   }
 
   /** Añade mensajes al área y hace scroll al final */
-  function appendMessages(msgs, scrollToBottom = true) {
+  function appendMessages(msgs, scrollToBottom = true, isNewPoll = false) {
     if (!msgs.length) return;
+    let hasIncoming = false;
+    let lastIncoming = null;
     msgs.forEach(msg => {
       const div = document.createElement('div');
       div.dataset.msgId = msg.id;
@@ -181,9 +226,17 @@
       if (msg.timestamp > lastMessageTs) {
         lastMessageTs = msg.timestamp;
       }
+      if (isNewPoll && !msg.is_mine) {
+        hasIncoming = true;
+        lastIncoming = msg;
+      }
     });
     if (scrollToBottom) {
       $messagesArea.scrollTop = $messagesArea.scrollHeight;
+    }
+    if (hasIncoming && lastIncoming) {
+      playNotificationSound();
+      showBrowserNotification(lastIncoming.owner_name, lastIncoming.text);
     }
   }
 
@@ -264,7 +317,7 @@
         `api/chat/thread/${threadId}/messages?since=${lastMessageTs}`
       );
       if (data.messages.length) {
-        appendMessages(data.messages);
+        appendMessages(data.messages, true, true);
         await apiPost(`api/chat/thread/${threadId}/read`, {});
         // Refrescar lista de hilos para actualizar badges / últimos mensajes
         await loadThreads(false);
@@ -327,6 +380,9 @@
       if (msg.timestamp > lastMessageTs) {
         lastMessageTs = msg.timestamp;
       }
+      // Marcar como leído para el remitente: evita que su propio mensaje
+      // aparezca como no leído en el contador de notificaciones.
+      await apiPost(`api/chat/thread/${activeThreadId}/read`, {});
       await loadThreads(false);
     } catch (_) {
       // Mostrar indicación de error sin recargar
@@ -505,6 +561,7 @@
   });
 
   // ── Bootstrap ───────────────────────────────────────────────────────────────
+  requestNotificationPermission();
   loadThreads(true);
 
 })(drupalSettings);
