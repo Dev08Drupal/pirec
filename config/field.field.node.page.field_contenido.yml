@@ -1,0 +1,34 @@
+uuid: 06e21426-0db1-426b-b94c-621a71c38f62
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_contenido
+    - node.type.page
+    - paragraphs.paragraphs_type.hero
+  module:
+    - entity_reference_revisions
+id: node.page.field_contenido
+field_name: field_contenido
+entity_type: node
+bundle: page
+label: Contenido
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      hero: hero
+    negate: 0
+    target_bundles_drag_drop:
+      bloque_de_vistas:
+        weight: 3
+        enabled: false
+      hero:
+        weight: 4
+        enabled: true
+field_type: entity_reference_revisions

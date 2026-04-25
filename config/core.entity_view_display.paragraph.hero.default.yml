@@ -1,0 +1,21 @@
+uuid: ae89d6e8-651c-46c4-abf5-b0d947bb8d1d
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.hero.field_titulo
+    - paragraphs.paragraphs_type.hero
+id: paragraph.hero.default
+targetEntityType: paragraph
+bundle: hero
+mode: default
+content:
+  field_titulo:
+    type: basic_string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  search_api_excerpt: true

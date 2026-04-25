@@ -1,7 +1,9 @@
-{% embed 'artisan:navbar-brand' with {
+{% embed 'pirec:navbar-brand' with {
   image: site_logo,
   width: '75px',
   height: 'auto',
-  alt: elements.content.site_name['#markup'] ~ ' logo',
+  alt: site_name ~ ' logo',
+  site_name: site_name,
+  site_slogan: site_slogan,
 } only %}
 {% endembed %}

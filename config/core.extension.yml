@@ -19,8 +19,6 @@ module:
   ckeditor5: 0
   cl_editorial: 0
   comment: 0
-  computed_field: 0
-  computed_field_ui: 0
   config: 0
   contact: 0
   content_moderation: 0
@@ -35,8 +33,6 @@ module:
   email_registration: 0
   entity_clone: 0
   entity_reference_revisions: 0
-  facets: 0
-  facets_exposed_filters: 0
   field: 0
   field_group: 0
   field_ui: 0
@@ -76,8 +72,6 @@ module:
   sdc_display: 0
   sdc_tags: 0
   search: 0
-  search_api: 0
-  search_api_db: 0
   seckit: 0
   serialization: 0
   settings_tray: 0

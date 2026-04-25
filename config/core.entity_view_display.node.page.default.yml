@@ -5,6 +5,7 @@ dependencies:
   config:
     - field.field.node.page.body
     - field.field.node.page.field_bloque
+    - field.field.node.page.field_contenido
     - node.type.page
   module:
     - entity_reference_revisions
@@ -45,6 +46,15 @@ content:
       link: ''
     third_party_settings: {  }
     weight: 102
+    region: content
+  field_contenido:
+    type: entity_reference_revisions_entity_view
+    label: above
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 103
     region: content
   links:
     settings: {  }

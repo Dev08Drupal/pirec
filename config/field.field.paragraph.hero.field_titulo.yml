@@ -1,0 +1,19 @@
+uuid: 1099a25c-f918-4900-9ec1-117525be20c8
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_titulo
+    - paragraphs.paragraphs_type.hero
+id: paragraph.hero.field_titulo
+field_name: field_titulo
+entity_type: paragraph
+bundle: hero
+label: Título
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long
