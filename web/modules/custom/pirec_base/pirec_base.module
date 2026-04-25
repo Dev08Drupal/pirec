@@ -83,18 +83,20 @@ function pirec_base_node_view(array &$build, $node, $display, $view_mode)
 {
 
     if ($node->bundle() === 'residuo') {
-        $generador_uid = $node->get('field_empresa_generadora')->target_id;
+        $generador_uid = (int) $node->get('field_empresa_generadora')->target_id;
 
-        $build['contactar_btn'] = [
-            '#type'       => 'link',
-            '#title'      => t('💬 Contactar generador'),
-            '#url'        => \Drupal\Core\Url::fromRoute(
-                'private_message.private_message_create',
-                ['uid' => $generador_uid]
-            ),
-            '#attributes' => ['class' => ['btn', 'btn-success', 'btn-sm']],
-            '#weight'     => 100,
-        ];
+        if ($generador_uid) {
+            $build['contactar_btn'] = [
+                '#type'       => 'link',
+                '#title'      => t('💬 Contactar generador'),
+                '#url'        => \Drupal\Core\Url::fromRoute(
+                    'chat_ui.open_with_user',
+                    ['uid' => $generador_uid]
+                ),
+                '#attributes' => ['class' => ['btn', 'btn-success', 'btn-sm']],
+                '#weight'     => 100,
+            ];
+        }
 
         $build['iniciar_transaccion_btn'] = [
             '#type'       => 'link',

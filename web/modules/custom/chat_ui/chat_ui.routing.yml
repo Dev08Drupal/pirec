@@ -16,6 +16,15 @@ chat_ui.thread:
     _permission: "use private messaging system"
     thread_id: \d+
 
+chat_ui.open_with_user:
+  path: "/chat/with/{uid}"
+  defaults:
+    _controller: "\\Drupal\\chat_ui\\Controller\\ChatController::openWithUser"
+    _title: "Mensajes"
+  requirements:
+    _permission: "use private messaging system"
+    uid: \d+
+
 # ── API endpoints ──────────────────────────────────────────────────────────────
 
 chat_ui.api.threads:

@@ -3,6 +3,8 @@
 namespace Drupal\chat_ui\Controller;
 
 use Drupal\Core\Controller\ControllerBase;
+use Symfony\Component\HttpFoundation\RedirectResponse;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
  * Renderiza la página principal del chat.
@@ -38,6 +40,35 @@ class ChatController extends ControllerBase {
         ],
       ],
     ];
+  }
+
+  /**
+   * Abre o crea el hilo con un usuario y redirige al chat.
+   *
+   * @param int $uid
+   *   UID del usuario con quien chatear.
+   */
+  public function openWithUser(int $uid): RedirectResponse {
+    $currentUid = (int) $this->currentUser()->id();
+
+    if ($uid === $currentUid) {
+      return $this->redirect('chat_ui.page');
+    }
+
+    $userStorage = $this->entityTypeManager()->getStorage('user');
+    $targetUser  = $userStorage->load($uid);
+
+    if (!$targetUser) {
+      throw new NotFoundHttpException();
+    }
+
+    $currentUser = $userStorage->load($currentUid);
+
+    /** @var \Drupal\private_message\Service\PrivateMessageServiceInterface $pmService */
+    $pmService = \Drupal::service('private_message.service');
+    $thread    = $pmService->getThreadForMembers([$currentUser, $targetUser]);
+
+    return $this->redirect('chat_ui.thread', ['thread_id' => (int) $thread->id()]);
   }
 
 }
