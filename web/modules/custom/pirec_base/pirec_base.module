@@ -84,8 +84,9 @@ function pirec_base_node_view(array &$build, $node, $display, $view_mode)
 
     if ($node->bundle() === 'residuo') {
         $generador_uid = (int) $node->get('field_empresa_generadora')->target_id;
+        $current_uid   = (int) \Drupal::currentUser()->id();
 
-        if ($generador_uid) {
+        if ($generador_uid && $current_uid !== $generador_uid) {
             $build['contactar_btn'] = [
                 '#type'       => 'link',
                 '#title'      => t('💬 Contactar generador'),
@@ -96,19 +97,19 @@ function pirec_base_node_view(array &$build, $node, $display, $view_mode)
                 '#attributes' => ['class' => ['btn', 'btn-success', 'btn-sm']],
                 '#weight'     => 100,
             ];
-        }
 
-        $build['iniciar_transaccion_btn'] = [
-            '#type'       => 'link',
-            '#title'      => t('🔄 Iniciar transacción'),
-            '#url'        => \Drupal\Core\Url::fromRoute(
-                'node.add',
-                ['node_type' => 'transaccion'],
-                ['query' => ['residuo_nid' => $node->id()]]
-            ),
-            '#attributes' => ['class' => ['btn', 'btn-warning', 'btn-sm']],
-            '#weight'     => 101,
-        ];
+            $build['iniciar_transaccion_btn'] = [
+                '#type'       => 'link',
+                '#title'      => t('🔄 Iniciar transacción'),
+                '#url'        => \Drupal\Core\Url::fromRoute(
+                    'node.add',
+                    ['node_type' => 'transaccion'],
+                    ['query' => ['residuo_nid' => $node->id()]]
+                ),
+                '#attributes' => ['class' => ['btn', 'btn-warning', 'btn-sm']],
+                '#weight'     => 101,
+            ];
+        }
     }
 }
 
