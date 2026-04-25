@@ -1,0 +1,23 @@
+<?php
+
+/**
+ * @file
+ * Chat UI – Interfaz de chat tipo WhatsApp sobre Private Message.
+ */
+
+/**
+ * Implements hook_theme().
+ */
+function chat_ui_theme(): array
+{
+  return [
+    'chat_ui_page' => [
+      'variables' => [
+        'current_uid' => NULL,
+        'current_name' => NULL,
+        'initial_thread' => 0,
+      ],
+      'template' => 'chat-ui-page',
+    ],
+  ];
+}

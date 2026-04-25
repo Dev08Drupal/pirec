@@ -1,0 +1,59 @@
+/**
+ * @file chat.css
+ * Ajustes puntuales que Tailwind no cubre por utilities.
+ * El grueso del diseño usa clases de Tailwind + DaisyUI.
+ */
+
+/* ── Scroll suave en área de mensajes ─────────────────────────────────── */
+#messages-area {
+  scroll-behavior: smooth;
+}
+
+/* ── Scrollbar discreta ────────────────────────────────────────────────── */
+#messages-area::-webkit-scrollbar,
+#thread-list::-webkit-scrollbar,
+#user-search-results::-webkit-scrollbar {
+  width: 4px;
+}
+#messages-area::-webkit-scrollbar-thumb,
+#thread-list::-webkit-scrollbar-thumb,
+#user-search-results::-webkit-scrollbar-thumb {
+  background-color: oklch(var(--bc) / 0.15);
+  border-radius: 4px;
+}
+
+/* ── El sidebar se oculta en móvil cuando hay hilo activo ─────────────── */
+@media (max-width: 767px) {
+  #chat-sidebar.hidden {
+    display: none;
+  }
+}
+
+/* ── Burbujas: ancho máximo coherente ─────────────────────────────────── */
+#messages-area > div {
+  animation: msg-in 0.15s ease-out;
+}
+
+@keyframes msg-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Textarea auto-resize ──────────────────────────────────────────────── */
+#message-input {
+  min-height: 2.5rem;
+  transition: height 0.1s ease;
+}
+
+/* ── Avatar placeholder centrado ─────────────────────────────────────── */
+.avatar.placeholder > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

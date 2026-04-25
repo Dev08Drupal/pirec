@@ -1,0 +1,12 @@
+chat:
+  version: 1.x
+  js:
+    js/chat.js:
+      attributes:
+        defer: true
+  css:
+    theme:
+      css/chat.css: {}
+  dependencies:
+    - core/drupalSettings
+    - core/once

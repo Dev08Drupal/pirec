@@ -1,0 +1,68 @@
+chat_ui.page:
+  path: "/chat"
+  defaults:
+    _controller: "\\Drupal\\chat_ui\\Controller\\ChatController::page"
+    _title: "Mensajes"
+  requirements:
+    _permission: "use private messaging system"
+
+chat_ui.thread:
+  path: "/chat/{thread_id}"
+  defaults:
+    _controller: "\\Drupal\\chat_ui\\Controller\\ChatController::page"
+    _title: "Mensajes"
+    thread_id: 0
+  requirements:
+    _permission: "use private messaging system"
+    thread_id: \d+
+
+# ── API endpoints ──────────────────────────────────────────────────────────────
+
+chat_ui.api.threads:
+  path: "/api/chat/threads"
+  defaults:
+    _controller: "\\Drupal\\chat_ui\\Controller\\ChatApiController::threads"
+  requirements:
+    _permission: "use private messaging system"
+  options:
+    _auth: [ "cookie", "basic_auth" ]
+
+chat_ui.api.messages:
+  path: "/api/chat/thread/{thread_id}/messages"
+  defaults:
+    _controller: "\\Drupal\\chat_ui\\Controller\\ChatApiController::messages"
+  requirements:
+    _permission: "use private messaging system"
+    thread_id: \d+
+
+chat_ui.api.send:
+  path: "/api/chat/send"
+  defaults:
+    _controller: "\\Drupal\\chat_ui\\Controller\\ChatApiController::send"
+  methods: [ POST ]
+  requirements:
+    _permission: "use private messaging system"
+
+chat_ui.api.new_thread:
+  path: "/api/chat/new-thread"
+  defaults:
+    _controller: "\\Drupal\\chat_ui\\Controller\\ChatApiController::newThread"
+  methods: [ POST ]
+  requirements:
+    _permission: "use private messaging system"
+
+chat_ui.api.users_search:
+  path: "/api/chat/users"
+  defaults:
+    _controller: "\\Drupal\\chat_ui\\Controller\\ChatApiController::usersSearch"
+  requirements:
+    _permission: "use private messaging system"
+
+chat_ui.api.mark_read:
+  path: "/api/chat/thread/{thread_id}/read"
+  defaults:
+    _controller: "\\Drupal\\chat_ui\\Controller\\ChatApiController::markRead"
+  methods: [ POST ]
+  requirements:
+    _permission: "use private messaging system"
+    thread_id: \d+

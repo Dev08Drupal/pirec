@@ -15,6 +15,7 @@ module:
   charts_c3: 0
   charts_chartjs: 0
   charts_highcharts: 0
+  chat_ui: 0
   ckeditor5: 0
   cl_editorial: 0
   comment: 0

@@ -1,0 +1,8 @@
+name: "Chat UI"
+type: module
+description: "Interfaz de chat estilo WhatsApp para el módulo Private Message"
+package: Custom
+core_version_requirement: ^10 || ^11
+dependencies:
+  - drupal:user
+  - private_message:private_message
