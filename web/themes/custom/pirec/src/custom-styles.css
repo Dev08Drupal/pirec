@@ -3,6 +3,7 @@
 @import "./custom-styles/views/_view--pirec-trazabilidad.css";
 @import "./custom-styles/views/_view--pirec-dashboard.css";
 @import "./custom-styles/views/_view--pirec-residuos-por-mes.css";
+@import "./custom-styles/views/_view--pirec-mis-residuos.css";
 
 /* Message */
 @import "./custom-styles/message/_private-message.css";

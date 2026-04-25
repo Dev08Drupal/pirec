@@ -15,6 +15,7 @@ dependencies:
     - user.role.administrator
     - user.role.generador
   module:
+    - better_exposed_filters
     - node
     - taxonomy
     - user
@@ -550,15 +551,47 @@ display:
             offset: false
             offset_label: Desplazamiento
       exposed_form:
-        type: basic
+        type: bef
         options:
           submit_button: Aplicar
-          reset_button: false
+          reset_button: true
           reset_button_label: Restablecer
           exposed_sorts_label: 'Ordenar por'
           expose_sort_order: true
           sort_asc_label: Asc
           sort_desc_label: Desc
+          text_input_required: 'Seleccione cualquier filtro y pulse Aplicar para ver los resultados'
+          text_input_required_format: basic_html
+          bef:
+            general:
+              autosubmit: true
+              auto_submit_sort_only: false
+              autosubmit_breakpoint: ''
+              autosubmit_exclude_textfield: false
+              autosubmit_textfield_delay: 500
+              autosubmit_textfield_minimum_length: 3
+              autosubmit_hide: false
+              input_required: false
+              allow_secondary: false
+              secondary_label: 'Opciones avanzadas'
+              secondary_open: false
+              reset_button_always_show: false
+            filter:
+              field_estado_del_residuo_target_id:
+                plugin_id: default
+                advanced:
+                  sort_options: false
+                  sort_options_method: alphabetical_asc
+                  sort_options_natural: true
+                  rewrite:
+                    filter_rewrite_values: ''
+                    filter_rewrite_values_key: false
+                  collapsible: false
+                  collapsible_disable_automatic_open: false
+                  open_by_default: false
+                  is_secondary: false
+                  hide_label: false
+                  field_classes: ''
       access:
         type: role
         options:
@@ -569,7 +602,20 @@ display:
       cache:
         type: tag
         options: {  }
-      empty: {  }
+      empty:
+        area:
+          id: area
+          table: views
+          field: area
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: text
+          empty: true
+          content:
+            value: "<div class=\"no-results-message p-3 text-center\">\r\n  <div class=\"no-results-icon\">\r\n    <svg class=\"m-auto\" width=\"48\" height=\"48\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#ccc\" stroke-width=\"2\">\r\n      <circle cx=\"11\" cy=\"11\" r=\"8\"></circle>\r\n      <path d=\"m21 21-4.35-4.35\"></path>\r\n    </svg>\r\n  </div>\r\n  <h3>No se encontraron resultados</h3>\r\n<p>No hay contenido que coincida con los filtros seleccionados.</p>\r\n</div>"
+            format: full_html
+          tokenize: false
       sorts:
         created:
           id: created
@@ -702,7 +748,21 @@ display:
           replica: false
           query_tags: {  }
       relationships: {  }
-      header: {  }
+      use_ajax: true
+      header:
+        area:
+          id: area
+          table: views
+          field: area
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: text
+          empty: false
+          content:
+            value: '<h1>Mis publicaciones activas</h1>'
+            format: full_html
+          tokenize: false
       footer: {  }
       display_extenders: {  }
     cache_metadata:
