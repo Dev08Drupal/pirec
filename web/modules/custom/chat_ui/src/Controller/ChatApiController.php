@@ -397,4 +397,18 @@ class ChatApiController extends ControllerBase {
     return new JsonResponse(['ok' => TRUE]);
   }
 
+  /**
+   * GET /api/chat/unread-count
+   * Devuelve el número de mensajes no leídos del usuario actual.
+   */
+  public function unreadCount(): JsonResponse {
+    if ($this->currentUser()->isAnonymous()) {
+      return new JsonResponse(['unread' => 0]);
+    }
+
+    $count = $this->privateMessageService->getUnreadThreadCount();
+
+    return new JsonResponse(['unread' => (int) $count]);
+  }
+
 }

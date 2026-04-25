@@ -1,0 +1,33 @@
+/**
+ * @file chat-notifications.css
+ * Estilos del bloque de notificaciones del chat en el header.
+ */
+
+/* Icono en color success */
+.private-message-notification-wrapper svg {
+  color: oklch(var(--su));
+  stroke: currentColor;
+}
+
+/* El badge se oculta por defecto */
+.private-message-notification-wrapper .private-message-page-link {
+  display: none;
+  position: absolute;
+  top: -0.25rem;
+  right: -0.25rem;
+  min-width: 1.1rem;
+  height: 1.1rem;
+  padding: 0 0.2rem;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.1rem;
+  text-align: center;
+  border-radius: 9999px;
+}
+
+/* Se muestra solo cuando hay mensajes no leídos */
+.private-message-notification-wrapper.unread-threads .private-message-page-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

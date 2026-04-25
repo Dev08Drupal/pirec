@@ -61,7 +61,6 @@ module:
   menu_link_content: 0
   menu_ui: 0
   message: 0
-  message_notify: 0
   metatag: 0
   mysql: 0
   node: 0
@@ -71,7 +70,6 @@ module:
   path_alias: 0
   pirec_base: 0
   private_message: 0
-  private_message_notify: 0
   redirect: 0
   redirect_404: 0
   responsive_image: 0

@@ -1,3 +1,12 @@
+chat_notifications:
+  version: 1.x
+  css:
+    theme:
+      css/chat-notifications.css: {}
+  dependencies:
+    - private_message/notification_block_script
+    - core/once
+
 chat:
   version: 1.x
   js:

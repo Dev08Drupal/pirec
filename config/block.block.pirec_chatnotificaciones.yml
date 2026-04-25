@@ -1,0 +1,20 @@
+uuid: 42c30584-5222-4560-881f-eeae32ee4348
+langcode: es
+status: true
+dependencies:
+  module:
+    - chat_ui
+  theme:
+    - pirec
+id: pirec_chatnotificaciones
+theme: pirec
+region: navigation_end
+weight: 0
+provider: null
+plugin: chat_ui_notifications
+settings:
+  id: chat_ui_notifications
+  label: 'Chat: Notificaciones'
+  label_display: '0'
+  provider: chat_ui
+visibility: {  }

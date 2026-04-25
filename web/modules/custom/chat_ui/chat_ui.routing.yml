@@ -58,6 +58,13 @@ chat_ui.api.users_search:
   requirements:
     _permission: "use private messaging system"
 
+chat_ui.api.unread_count:
+  path: "/api/chat/unread-count"
+  defaults:
+    _controller: "\\Drupal\\chat_ui\\Controller\\ChatApiController::unreadCount"
+  requirements:
+    _user_is_logged_in: "TRUE"
+
 chat_ui.api.mark_read:
   path: "/api/chat/thread/{thread_id}/read"
   defaults:
