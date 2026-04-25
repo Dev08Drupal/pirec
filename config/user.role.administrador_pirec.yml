@@ -2,7 +2,10 @@ uuid: eb9a6ebe-6199-4ab6-9c34-60399a7502a9
 langcode: es
 status: true
 dependencies:
+  config:
+    - filter.format.basic_html
   module:
+    - filter
     - private_message
 id: administrador_pirec
 label: 'Administrador PIREC'
@@ -15,3 +18,4 @@ permissions:
   - 'administer private messages'
   - 'delete own private message'
   - 'use private messaging system'
+  - 'use text format basic_html'

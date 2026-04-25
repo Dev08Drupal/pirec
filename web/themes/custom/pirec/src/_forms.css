@@ -36,6 +36,13 @@ form {
       outline: none;
     }
 
+    &:disabled,
+    &[disabled] {
+      opacity: 0.4;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
     &[aria-invalid="true"] {
       color: var(--color-error);
       border-color: var(--color-error);

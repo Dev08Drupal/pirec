@@ -25,6 +25,9 @@ settings:
       bloque_de_vistas: bloque_de_vistas
     negate: 0
     target_bundles_drag_drop:
+      bloque_de_mensajes:
+        weight: 3
+        enabled: false
       bloque_de_vistas:
         weight: 2
         enabled: true

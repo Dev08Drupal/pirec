@@ -1,0 +1,12 @@
+.private-message-form {
+  .field--name-message {
+    .form-item {
+      #edit-message-0-format {
+        @apply hidden;
+      }
+    }
+  }
+  .form-actions {
+    @apply text-center;
+  }
+}

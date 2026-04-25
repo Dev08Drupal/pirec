@@ -1,6 +1,6 @@
 uuid: 471196c5-faeb-4554-8e08-0835657c73f3
 langcode: es
-status: true
+status: false
 dependencies:
   module:
     - private_message

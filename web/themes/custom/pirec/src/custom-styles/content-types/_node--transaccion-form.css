@@ -1,0 +1,29 @@
+/* Crear */
+.node-transaccion-form {
+  .field--name-body {
+    .form-item {
+      #edit-body-0-format {
+        @apply hidden;
+      }
+    }
+  }
+  .form-type-vertical-tabs {
+    @apply hidden;
+  }
+  .form-actions {
+    @apply text-center;
+  }
+}
+
+/* Editar */
+.node-transaccion-edit-form {
+  .form-type-vertical-tabs {
+    @apply hidden;
+  }
+  .form-actions {
+    @apply text-center;
+    .button--danger{
+        @apply btn btn-error;
+    }
+  }
+}

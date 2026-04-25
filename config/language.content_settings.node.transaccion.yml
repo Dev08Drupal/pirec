@@ -1,0 +1,11 @@
+uuid: b8a259ca-848b-4d1a-9ccb-931c937b2f0a
+langcode: es
+status: true
+dependencies:
+  config:
+    - node.type.transaccion
+id: node.transaccion
+target_entity_type_id: node
+target_bundle: transaccion
+default_langcode: site_default
+language_alterable: false
