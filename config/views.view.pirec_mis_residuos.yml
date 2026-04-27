@@ -793,7 +793,7 @@ display:
         type: normal
         title: 'Mis publicaciones'
         description: ''
-        weight: 1
+        weight: -48
         expanded: false
         menu_name: main
         parent: ''

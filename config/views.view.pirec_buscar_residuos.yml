@@ -363,7 +363,7 @@ display:
         type: normal
         title: Buscar
         description: ''
-        weight: 2
+        weight: -47
         expanded: false
         menu_name: main
         parent: ''
