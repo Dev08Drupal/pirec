@@ -1,0 +1,30 @@
+uuid: 970d05df-15b4-41f1-b98b-068161e4d4ad
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.field.node.pagina_basica_core.body
+    - node.type.pagina_basica_core
+  module:
+    - text
+    - user
+id: node.pagina_basica_core.default
+targetEntityType: node
+bundle: pagina_basica_core
+mode: default
+content:
+  body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  langcode: true
+  private_message_link: true

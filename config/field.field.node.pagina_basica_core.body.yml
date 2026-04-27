@@ -1,0 +1,24 @@
+uuid: 9fe967c6-6ca3-4a5c-a9bb-3ed3539ac5f0
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.body
+    - node.type.pagina_basica_core
+  module:
+    - text
+id: node.pagina_basica_core.body
+field_name: body
+entity_type: node
+bundle: pagina_basica_core
+label: Cuerpo
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: false
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary

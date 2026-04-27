@@ -9,14 +9,15 @@ label: 'Página básica'
 type: 'canonical_entities:node'
 pattern: '/[node:title]'
 selection_criteria:
-  aa3ec858-cd21-4dc7-85e0-37d9912032a5:
+  704af719-8fc8-49de-b257-5b783d97d422:
     id: 'entity_bundle:node'
     negate: false
-    uuid: aa3ec858-cd21-4dc7-85e0-37d9912032a5
+    uuid: 704af719-8fc8-49de-b257-5b783d97d422
     context_mapping:
       node: node
     bundles:
       page: page
+      pagina_basica_core: pagina_basica_core
       pagina_basica_solo_usuarios_logu: pagina_basica_solo_usuarios_logu
 selection_logic: and
 weight: -5

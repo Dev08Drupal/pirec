@@ -1,0 +1,18 @@
+uuid: 72577fc0-fe00-4ef7-8646-c0b141032018
+langcode: es
+status: true
+dependencies:
+  module:
+    - menu_ui
+third_party_settings:
+  menu_ui:
+    available_menus:
+      - main
+    parent: 'main:'
+name: 'Página básica | Core'
+type: pagina_basica_core
+description: null
+help: null
+new_revision: true
+preview_mode: 0
+display_submitted: false

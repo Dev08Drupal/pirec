@@ -1,0 +1,32 @@
+uuid: c79b13e8-af26-448d-9341-bb0c227f69e2
+langcode: es
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.pagina_basica_core.body
+    - node.type.pagina_basica_core
+  module:
+    - text
+    - user
+id: node.pagina_basica_core.teaser
+targetEntityType: node
+bundle: pagina_basica_core
+mode: teaser
+content:
+  body:
+    type: text_summary_or_trimmed
+    label: hidden
+    settings:
+      trim_length: 600
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  langcode: true
+  private_message_link: true
